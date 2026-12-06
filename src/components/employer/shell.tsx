@@ -3,7 +3,7 @@ import { createContext, ReactNode, useContext, useEffect, useState } from 'react
 import { usePathname } from 'next/navigation';
 import { translate, Lang } from '@/lib/i18n';
 import { useApi } from '@/lib/client';
-import { CihChip, DemoSwitcher, Icon, Sheet, Toaster } from '@/components/ui';
+import { BrandMark, CihChip, DemoSwitcher, Icon, Sheet, Toaster } from '@/components/ui';
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: string, v?: Record<string, string | number>) => string; me: any };
 const LangCtx = createContext<Ctx>({ lang: 'ar', setLang: () => {}, t: (k) => k, me: null });
@@ -71,7 +71,7 @@ export function EmployerShell({ children }: { children: ReactNode }) {
       <div className="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col relative border-x border-light-outline-variant">
         <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
           <button type="button" onClick={() => setSwitcher(true)} className="flex items-center gap-gutter-sm text-start rounded-md py-gutter-xs px-gutter-xs hover:bg-light-surface-container-low">
-            <div className="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><Icon name="engineering" className="text-headline-md" /></div>
+            <BrandMark size={36} />
             <div className="flex flex-col">
               <div className="flex items-center gap-gutter-xs">
                 <span className="font-headline text-title-md">{t('brand.name')}</span>

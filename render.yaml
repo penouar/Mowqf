@@ -1,0 +1,28 @@
+# Render Blueprint: one Node web service. SQLite lives on the instance and is re-created + seeded
+# on every boot, so each deploy/restart starts from a clean demo state (CIH runs in mock mode).
+services:
+  - type: web
+    name: mouqef
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npx drizzle-kit push --force && npx tsx src/db/seed.ts --reset && npx next start -H 0.0.0.0 -p $PORT
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        value: file:./mowqf.db
+      - key: CIH_MODE
+        value: mock
+      - key: LAUNCH_OFFER
+        value: all
+      - key: BULK_THRESHOLD
+        value: "5"
+      - key: DISPUTE_WINDOW_MINUTES
+        value: "120"
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5-5
+      - key: ANTHROPIC_API_KEY
+        sync: false

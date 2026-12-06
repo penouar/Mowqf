@@ -30,7 +30,7 @@ export default function Money() {
     <>
       <section className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
         <div className="flex items-center justify-between">
-          <span className="font-label text-label-lg text-light-on-surface-variant">الرصيد فـ CIH ({data.level || 'N2'})</span>
+          <span className="flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant"><img src="/brand/cih-bank.png" alt="CIH Bank" style={{ height: 16, width: 'auto' }} />الرصيد ({data.level || 'N2'})</span>
           <span className="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">{tier?.ar}{tier?.next ? ` · ${tier.next - data.points} نقطة للمستوى الجاي` : ''}</span>
         </div>
         <div className="flex items-center justify-between">

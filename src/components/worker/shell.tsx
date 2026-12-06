@@ -2,7 +2,7 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useApi } from '@/lib/client';
-import { CihChip, DemoSwitcher, Icon, Sheet, SpeakBtn, Toaster } from '@/components/ui';
+import { BrandMark, CihChip, DemoSwitcher, Icon, Sheet, SpeakBtn, Toaster } from '@/components/ui';
 
 // Worker app shell: Darija only, 3 big tabs, voice everywhere.
 const Ctx = createContext<{ me: any; services: any[] }>({ me: null, services: [] });
@@ -50,7 +50,7 @@ export function WorkerShell({ children }: { children: ReactNode }) {
       <div className="min-h-screen max-w-[430px] mx-auto bg-light-surface flex flex-col pb-28">
         <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-xs">
           <button type="button" onClick={() => setSwitcher(true)} className="flex items-center gap-gutter-xs text-start rounded-md p-1 hover:bg-light-surface-container-low">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary shrink-0"><Icon name="handyman" className="text-headline-md" /></span>
+            <BrandMark size={40} />
             <div>
               <div className="flex items-center gap-gutter-xs"><span className="font-headline text-title-md">موقف</span><Icon name="expand_more" className="text-body-md text-light-primary" /></div>
               <p className="font-label text-label-sm text-light-on-surface-variant">{me ? `${me.short} · ${me.tier.ar}${me.rating ? ` ⭐ ${me.rating}` : ''}` : '…'}</p>

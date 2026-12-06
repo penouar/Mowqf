@@ -10,6 +10,22 @@ export function Icon({ name, className = '', fill = false }: { name: string; cla
   return <span className={`material-symbols-outlined ${fill ? 'icon-fill' : ''} ${className}`} aria-hidden="true">{name}</span>;
 }
 
+// Mowqf app icon (navy rounded square with the M + orange check).
+export function BrandMark({ size = 40, className = '' }: { size?: number; className?: string }) {
+  return <img src="/brand/icon-192.png" alt="Mowqf" width={size} height={size} style={{ width: size, height: size }} className={`shrink-0 select-none ${className}`} draggable={false} />;
+}
+
+// Partner lockup: "Powered by" + official CIH Bank logo, always on a white pill so the logo keeps its colours.
+export function PoweredByCih({ size = 'md', label = 'Powered by', className = '' }: { size?: 'sm' | 'md' | 'lg'; label?: string; className?: string }) {
+  const h = size === 'sm' ? 14 : size === 'lg' ? 26 : 18;
+  return (
+    <span dir="ltr" className={`inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant ${size === 'lg' ? 'px-gutter-md py-gutter-sm' : 'px-gutter-sm py-gutter-xs'} ${className}`}>
+      <span className={`font-label ${size === 'lg' ? 'text-label-lg' : 'text-label-sm'} text-light-on-surface-variant whitespace-nowrap`}>{label}</span>
+      <img src="/brand/cih-bank.png" alt="CIH Bank" style={{ height: h, width: 'auto' }} draggable={false} />
+    </span>
+  );
+}
+
 type BtnVariant = 'primary' | 'secondary' | 'tonal' | 'danger' | 'danger-soft' | 'outline' | 'ghost';
 const VARIANTS: Record<BtnVariant, string> = {
   primary: 'bg-light-primary text-light-on-primary hover:bg-light-primary-container',
@@ -163,8 +179,9 @@ export function CihChip({ tone = 'tonal' }: { tone?: 'tonal' | 'plain' }) {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)}
-        className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm ${tone === 'tonal' ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-container text-light-secondary border border-light-outline-variant'}`}>
-        <Icon name="account_balance" className="text-body-md" /><span>CIH</span>
+        aria-label="CIH Bank · API log"
+        className={`inline-flex items-center gap-gutter-xs px-gutter-sm h-8 rounded-full bg-light-surface-container-lowest border ${tone === 'tonal' ? 'border-light-secondary' : 'border-light-outline-variant'}`}>
+        <img src="/brand/cih-bank.png" alt="CIH Bank" style={{ height: 12, width: 'auto' }} draggable={false} />
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title="CIH API · live">
         <div className="flex flex-col gap-gutter-sm" dir="ltr">

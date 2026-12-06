@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/client';
-import { Btn, Icon, SpeakBtn, Toaster, toast } from '@/components/ui';
+import { BrandMark, Btn, Icon, PoweredByCih, SpeakBtn, Toaster, toast } from '@/components/ui';
 
 // Landing: choose a role (sign-up), log in with phone + OTP, or jump into a demo account.
 export default function Landing() {
@@ -43,10 +43,10 @@ export default function Landing() {
       <Toaster />
       <header className="flex items-center justify-between pt-gutter-lg">
         <div className="flex items-center gap-gutter-sm">
-          <span className="w-12 h-12 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><Icon name="handyman" className="text-headline-lg" /></span>
-          <div>
+          <BrandMark size={52} />
+          <div className="flex flex-col gap-0.5">
             <h1 className="font-headline text-headline-lg">موقف <span className="text-light-on-surface-variant font-label text-label-lg">Mowqf</span></h1>
-            <p className="font-label text-label-sm text-light-secondary">powered by CIH Bank</p>
+            <PoweredByCih size="sm" />
           </div>
         </div>
         <SpeakBtn text="مرحبا بيك فموقف. نهار خدمة كيسالي بخلصة مضمونة. إلا كنتي كتقلب على خدمة، ورك على الزر الأخضر." audioKey="welcome" />
@@ -89,6 +89,16 @@ export default function Landing() {
           <a href="/admin" className="font-mono text-mono-sm text-light-secondary text-center pt-gutter-sm">CIH API log · /admin</a>
         </section>
       )}
+
+      <footer className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-md text-center">
+        <span className="font-label text-label-sm text-light-on-surface-variant">شريك بنكي رسمي · Partenaire bancaire officiel</span>
+        <div className="flex items-center justify-center gap-gutter-lg" dir="ltr">
+          <span className="flex items-center gap-gutter-sm"><BrandMark size={36} /><span className="font-headline text-title-md">Mowqf</span></span>
+          <span className="w-px h-8 bg-light-outline-variant" aria-hidden="true" />
+          <img src="/brand/cih-bank.png" alt="CIH Bank" style={{ height: 30, width: 'auto' }} draggable={false} />
+        </div>
+        <p className="font-body text-label-sm text-light-on-surface-variant">Wallet, escrow & paiements opérés via les API CIH Bank · الخلصة والمحفظة عبر CIH Bank</p>
+      </footer>
     </main>
   );
 }

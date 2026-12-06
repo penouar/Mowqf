@@ -141,3 +141,9 @@ Job lifecycle: `OPEN → FUNDED → IN_PROGRESS → AWAITING_RELEASE → PAID`, 
 ## Deploy (optional)
 
 Vercel works for the UI, but SQLite files don't persist there. For a hosted demo, point `DATABASE_URL` to a free [Turso](https://turso.tech) libSQL database (same driver, no code change) and run `npm run setup` against it once. Or run `npm run build && npm start` on a laptop.
+
+## Deploy on Render
+
+The repo ships a [`render.yaml`](render.yaml) Blueprint. In Render: **New → Blueprint**, pick this repo, then **Apply**.
+The service builds with `npm run build`, then on every boot creates the SQLite schema and seeds the demo accounts
+(CIH runs in mock mode). Optionally set `ANTHROPIC_API_KEY` in the service's environment for the AI assistant.

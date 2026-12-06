@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { mad, useApi } from '@/lib/client';
-import { Btn, Icon, Sheet } from '@/components/ui';
+import { Btn, Icon, Sheet, PoweredByCih } from '@/components/ui';
 import { useEmp } from '@/components/employer/shell';
 
 export default function Payments() {
@@ -28,6 +28,7 @@ export default function Payments() {
           <span className="font-mono text-mono-sm text-light-on-primary-container" dir="ltr">{me?.baasAccountId || '••••'}</span>
         </div>
         <span className="font-display text-display-lg-mobile tabular-nums">{data ? `${mad(data.balance, 2)} MAD` : '…'}</span>
+        <PoweredByCih size="sm" label={lang === 'ar' ? 'مؤمّن عند' : 'Sécurisé par'} className="self-start" />
       </div>
       <div className="grid grid-cols-2 gap-gutter-sm">
         <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">

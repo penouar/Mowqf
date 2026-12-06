@@ -1,7 +1,7 @@
 'use client';
 import { use, useEffect, useState } from 'react';
 import { api, mad, useApi } from '@/lib/client';
-import { Btn, Icon, SpeakBtn } from '@/components/ui';
+import { Btn, Icon, SpeakBtn, PoweredByCih } from '@/components/ui';
 import { speak } from '@/lib/speech';
 
 // The big moment: wage received in the worker's CIH wallet, with voice.
@@ -25,6 +25,7 @@ export default function Paid({ params }: { params: Promise<{ id: string }> }) {
         <h2 className="font-headline text-headline-md">تخلصتي! الفلوس دخلات لحساب CIH ديالك</h2>
         <p className="font-label text-label-lg">100% من أجرك · 0 درهم رسوم</p>
         {j.my?.paidRef && <span className="font-mono text-mono-sm opacity-80" dir="ltr">CIH REF {j.my.paidRef}</span>}
+        <PoweredByCih size="md" label="خلصة مضمونة مع" />
         <SpeakBtn text={text} audioKey="paid" size="lg" className="bg-light-surface-container-lowest" />
       </section>
       <section className="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
