@@ -8,12 +8,13 @@ export default function Favorites() {
   const { data } = useApi<any[]>('/api/employer/favorites', 8000);
   const { data: cfg } = useApi<any>('/api/config', 0);
   return (
-    <section className="p-gutter-lg flex flex-col gap-gutter-md">
+    <section className="p-gutter-lg lg:pt-gutter-xl flex flex-col gap-gutter-md">
       <div className="flex items-center justify-between">
         <h1 className="font-headline text-headline-md">{t('fav.title')}</h1>
         <span className="font-label text-label-sm text-light-primary">{t('fav.sub')}</span>
       </div>
       {data && !data.length && <p className="font-body text-body-md text-light-on-surface-variant text-center py-gutter-lg">{t('fav.empty')}</p>}
+      <div className="grid gap-gutter-md md:grid-cols-2 xl:grid-cols-3">
       {data?.map((w) => {
         const skill = cfg?.services.find((s: any) => s.id === w.skills[0]);
         return (
@@ -29,6 +30,7 @@ export default function Favorites() {
           </div>
         );
       })}
+      </div>
     </section>
   );
 }

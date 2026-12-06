@@ -27,7 +27,7 @@ export default function Money() {
     mutate();
   };
   return (
-    <>
+    <div className="w-full max-w-2xl mx-auto flex flex-col gap-gutter-md">
       <section className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant"><img src="/brand/cih-bank.png" alt="CIH Bank" style={{ height: 16, width: 'auto' }} />الرصيد ({data.level || 'N2'})</span>
@@ -100,6 +100,6 @@ export default function Money() {
         <input dir="ltr" inputMode="numeric" value={rib} onChange={(e) => setRib(e.target.value.replace(/\D/g, '').slice(0, 24))} placeholder="230780000012345678901234" className="rounded-md border border-light-outline-variant bg-light-surface-container-low font-mono px-gutter-md py-gutter-sm" />
         <Btn className="w-full" disabled={rib.length !== 24} onClick={async () => { try { await api('/api/worker/money/link-rib', { body: { rib } }); setRibSheet(false); mutate(); toast('✓ تربط الحساب'); } catch (e: any) { toast(e.message, 'error'); } }}>ربط</Btn>
       </Sheet>
-    </>
+    </div>
   );
 }

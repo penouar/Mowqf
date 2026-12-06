@@ -88,6 +88,7 @@ export default function MyJobs() {
           <Btn onClick={() => (window.location.href = '/worker')}>شوف الخدمات</Btn>
         </div>
       )}
+      <div className="grid gap-gutter-md lg:grid-cols-2 items-start">
       {data.map((j) => {
         const s = serviceAr(services, j.category);
         const my = j.my;
@@ -161,6 +162,7 @@ export default function MyJobs() {
           </section>
         );
       })}
+      </div>
 
       <ScanSheet open={!!scanFor} onClose={() => setScanFor(null)} onCode={(code) => scanFor && checkin(scanFor, 'QR', code)} />
       <Sheet open={!!disputeFor} onClose={() => setDisputeFor(null)} title="⚠️ بلّغ على مشكل" tone="error">

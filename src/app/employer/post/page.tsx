@@ -108,7 +108,7 @@ function PostJob() {
   const contractPreview = [ai?.card.summary || `${lang === 'ar' ? svc?.ar : svc?.fr}${desc ? ' · ' + desc : ''}`, ...(ai?.missing || []).filter((m) => chips.includes(m.id)).map((m) => m[lang]), doneMeans ? `✅ ${doneMeans}` : ''].filter(Boolean).join(' · ');
 
   return (
-    <section className="p-gutter-lg flex flex-col gap-gutter-lg">
+    <section className="w-full max-w-3xl mx-auto p-gutter-lg lg:pt-gutter-xl flex flex-col gap-gutter-lg">
       <div className="flex items-center justify-between gap-gutter-sm">
         <a href="/employer" className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container font-label text-label-sm"><Icon name={lang === 'ar' ? 'arrow_forward' : 'arrow_back'} className="text-title-md" />{t('common.back')}</a>
         <h1 className="font-headline text-headline-md">{t('post.title')}</h1>

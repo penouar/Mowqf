@@ -28,7 +28,7 @@ export default function WorkerJobDetail({ params }: { params: Promise<{ id: stri
   };
   const speakAll = `${jobSpeech(j, services)} ${j.card.summary}. ${j.card.requirements.join('، ')}. الخدمة كتسالى ملي: ${j.card.doneMeans}`;
   return (
-    <>
+    <div className="w-full max-w-2xl mx-auto flex flex-col gap-gutter-md">
       <a href="/worker" className="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container font-label text-label-sm"><Icon name="arrow_forward" className="text-body-md" />رجوع للخدمات</a>
       <section className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
         <div className="flex items-center justify-between gap-gutter-sm">
@@ -55,6 +55,6 @@ export default function WorkerJobDetail({ params }: { params: Promise<{ id: stri
       ) : (
         <Btn size="lg" className="w-full" loading={busy} disabled={j.status !== 'OPEN'} onClick={apply}>بغيت هاد الخدمة ✓</Btn>
       )}
-    </>
+    </div>
   );
 }

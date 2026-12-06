@@ -43,7 +43,9 @@ export default function Feed() {
           <p className="font-body text-label-sm text-light-on-surface-variant">غادي نعلموك ملي تبان خدمة جديدة</p>
         </div>
       )}
-      {list.map((j) => <WorkerJobCard key={j.id} j={j} services={services} onOpen={() => (window.location.href = `/worker/jobs/${j.id}`)} />)}
+      <div className="grid gap-gutter-md md:grid-cols-2 items-start">
+        {list.map((j) => <WorkerJobCard key={j.id} j={j} services={services} onOpen={() => (window.location.href = `/worker/jobs/${j.id}`)} />)}
+      </div>
     </>
   );
 }

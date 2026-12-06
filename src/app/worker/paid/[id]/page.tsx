@@ -18,7 +18,7 @@ export default function Paid({ params }: { params: Promise<{ id: string }> }) {
     await api(`/api/worker/jobs/${id}/rate`, { body: { stars } }).catch(() => {});
   };
   return (
-    <div className="flex flex-col items-center text-center gap-gutter-lg">
+    <div className="w-full max-w-xl mx-auto flex flex-col items-center text-center gap-gutter-lg">
       <section className="w-full rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col items-center gap-gutter-md">
         <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-surface-container-lowest text-light-primary animate-pop"><Icon name="check_circle" className="text-display-lg" fill /></span>
         <p className="font-display text-display-lg tabular-nums">+{mad(amount)} درهم</p>

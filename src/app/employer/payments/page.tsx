@@ -17,7 +17,7 @@ export default function Payments() {
     a.click();
   };
   return (
-    <section className="p-gutter-lg flex flex-col gap-gutter-md">
+    <section className="w-full max-w-4xl mx-auto p-gutter-lg lg:pt-gutter-xl flex flex-col gap-gutter-md">
       <div className="flex items-center justify-between">
         <h1 className="font-headline text-headline-md">{t('pay.title')}</h1>
         <Btn size="sm" variant="secondary" onClick={() => setExp(true)}><Icon name="download" className="text-body-md" />{t('pay.export_btn')}</Btn>
@@ -42,6 +42,7 @@ export default function Payments() {
       </div>
       <h2 className="font-title text-title-md">{t('pay.receipts_title')}</h2>
       {data && !data.receipts.length && <p className="font-body text-body-md text-light-on-surface-variant">{t('pay.empty')}</p>}
+      <div className="grid gap-gutter-sm md:grid-cols-2">
       {data?.receipts.map((r: any) => (
         <a key={r.id} href={`/employer/jobs/${r.jobId}`} className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
           <div className="flex flex-col min-w-0">
@@ -52,6 +53,7 @@ export default function Payments() {
           <span className={`font-headline text-title-md tabular-nums whitespace-nowrap ${r.type === 'FUND' ? 'text-light-primary' : ''}`}>{mad(r.amount, 2)}</span>
         </a>
       ))}
+      </div>
       <Sheet open={exp} onClose={() => setExp(false)} title={lang === 'ar' ? 'تصدير كشف الأجور' : 'Export de paie'}>
         <div className="rounded-md bg-light-surface-container-low p-gutter-md font-mono text-mono-sm" dir="ltr">
           <div>EXPORT_OPERATIONS · {data?.receipts.length ?? 0} lines</div>

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: 'Day work with guaranteed pay, powered by CIH Bank',
   manifest: '/manifest.webmanifest',
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, themeColor: '#00523A' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, themeColor: '#13213F' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -47,25 +47,41 @@ export function WorkerShell({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={{ me, services: cfg?.services || [] }}>
       <Toaster />
-      <div className="min-h-screen max-w-[430px] mx-auto bg-light-surface flex flex-col pb-28">
-        <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-xs">
-          <button type="button" onClick={() => setSwitcher(true)} className="flex items-center gap-gutter-xs text-start rounded-md p-1 hover:bg-light-surface-container-low">
-            <BrandMark size={40} />
-            <div>
-              <div className="flex items-center gap-gutter-xs"><span className="font-headline text-title-md">موقف</span><Icon name="expand_more" className="text-body-md text-light-primary" /></div>
-              <p className="font-label text-label-sm text-light-on-surface-variant">{me ? `${me.short} · ${me.tier.ar}${me.rating ? ` ⭐ ${me.rating}` : ''}` : '…'}</p>
+      <div className="min-h-screen bg-light-surface flex flex-col pb-28 lg:pb-gutter-xl">
+        <header className="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant">
+          <div className="max-w-[430px] md:max-w-2xl lg:max-w-6xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-sm flex items-center justify-between gap-gutter-xs">
+            <button type="button" onClick={() => setSwitcher(true)} className="flex items-center gap-gutter-sm text-start rounded-md p-1 hover:bg-light-surface-container-low">
+              <BrandMark size={40} />
+              <div>
+                <div className="flex items-center gap-gutter-xs"><span className="font-headline text-title-md">موقف</span><Icon name="expand_more" className="text-body-md text-light-secondary" /></div>
+                <p className="font-label text-label-sm text-light-on-surface-variant">{me ? `${me.short} · ${me.tier.ar}${me.rating ? ` ⭐ ${me.rating}` : ''}` : '…'}</p>
+              </div>
+            </button>
+            <div className="flex items-center gap-gutter-xs">
+              <CihChip tone="plain" />
+              <button type="button" onClick={() => setHelp(true)} aria-label="مساعدة" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container"><Icon name="support_agent" className="text-title-md" /></button>
+              <SpeakBtn text={current?.speak || 'مرحبا بيك فموقف'} audioKey={current ? `tab-${current.icon}` : 'welcome'} />
             </div>
-          </button>
-          <div className="flex items-center gap-gutter-xs">
-            <CihChip tone="plain" />
-            <button type="button" onClick={() => setHelp(true)} aria-label="مساعدة" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container"><Icon name="support_agent" className="text-title-md" /></button>
-            <SpeakBtn text={current?.speak || 'مرحبا بيك فموقف'} audioKey={current ? `tab-${current.icon}` : 'welcome'} />
           </div>
         </header>
-        <main className="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-md">{children}</main>
-        <nav className="fixed bottom-0 inset-x-0 z-30 max-w-[430px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg grid grid-cols-3 gap-gutter-sm">
+        <div className="flex-1 w-full max-w-[430px] md:max-w-2xl lg:max-w-6xl mx-auto lg:px-gutter-xl lg:flex lg:gap-gutter-xl">
+          {/* Desktop: side rail instead of the bottom bar */}
+          <aside className="hidden lg:flex flex-col gap-gutter-xs w-60 shrink-0 sticky top-[73px] self-start pt-gutter-lg">
+            {TABS.map((t) => (
+              <a key={t.href} href={t.href} className={`flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-lg font-label text-label-lg transition-colors duration-state-change ${active(t.href) ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container'}`}>
+                <Icon name={t.icon} className={`text-headline-md ${active(t.href) ? 'text-brand-orange' : ''}`} fill={active(t.href)} />{t.label}
+              </a>
+            ))}
+            <div className="mt-gutter-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-sm">
+              <span className="font-label text-label-sm text-light-on-surface-variant">🔒 الخلصة محجوزة عند</span>
+              <img src="/brand/cih-bank.png" alt="CIH Bank" style={{ height: 22, width: 'auto' }} draggable={false} />
+            </div>
+          </aside>
+          <main className="flex-1 min-w-0 px-page-margin lg:px-0 pt-gutter-lg flex flex-col gap-gutter-md">{children}</main>
+        </div>
+        <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 max-w-[430px] md:max-w-2xl mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg grid grid-cols-3 gap-gutter-sm">
           {TABS.map((t) => (
-            <a key={t.href} href={t.href} className={`flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm ${active(t.href) ? 'text-light-primary border-t-4 border-light-primary' : 'text-light-on-surface-variant border-t-4 border-transparent'}`}>
+            <a key={t.href} href={t.href} className={`flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm ${active(t.href) ? 'text-light-primary border-t-4 border-brand-orange' : 'text-light-on-surface-variant border-t-4 border-transparent'}`}>
               <Icon name={t.icon} className="text-headline-lg" fill={active(t.href)} />
               <span className="font-label text-label-lg">{t.label}</span>
             </a>

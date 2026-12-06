@@ -15,7 +15,7 @@ export default function EmployerHome() {
   const post = (cat: string, workers = 1, wage?: number) => (window.location.href = `/employer/post?cat=${cat}&workers=${workers}${wage ? `&wage=${wage}` : ''}`);
 
   return (
-    <section className="p-gutter-lg flex flex-col gap-gutter-lg">
+    <section className="p-gutter-lg lg:pt-gutter-xl flex flex-col gap-gutter-lg">
       {banner && cfg?.launchOffer !== 'none' && (
         <div className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm border border-light-outline-variant">
           <div className="flex items-center gap-gutter-sm">
@@ -26,8 +26,10 @@ export default function EmployerHome() {
         </div>
       )}
 
-      <Btn onClick={() => post('electrician')} className="w-full"><Icon name="add_circle" className="text-headline-md" />{t('home.new_job_cta')}</Btn>
+      <Btn onClick={() => post('electrician')} className="w-full lg:hidden"><Icon name="add_circle" className="text-headline-md" />{t('home.new_job_cta')}</Btn>
 
+      <div className="grid gap-gutter-lg lg:grid-cols-2 items-start">
+      <div className="flex flex-col gap-gutter-lg">
       <div className={`rounded-lg p-gutter-md flex flex-col gap-gutter-sm ${needs.length ? 'bg-light-error-container/60 border border-light-error/30' : 'bg-light-surface-container-low border border-light-outline-variant'}`}>
         <div className="flex items-center justify-between">
           <div className={`flex items-center gap-gutter-xs ${needs.length ? 'text-light-on-error-container' : 'text-light-on-surface-variant'}`}><Icon name="notification_important" className="text-title-md" /><span className="font-headline text-label-lg">{t('home.needs_action')}</span></div>
@@ -61,9 +63,11 @@ export default function EmployerHome() {
         </div>
       )}
 
+      </div>
+
       <div className="flex flex-col gap-gutter-sm">
         <h2 className="font-headline text-title-md">{t('home.services_title')}</h2>
-        <div className="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-sm items-stretch">
           {cfg?.services.map((s) => (
             <button key={s.id} type="button" onClick={() => post(s.id)} className="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-light-surface-container-low">
               <Icon name={s.icon} className="text-headline-lg text-light-primary" />
@@ -72,6 +76,7 @@ export default function EmployerHome() {
             </button>
           ))}
         </div>
+      </div>
       </div>
     </section>
   );

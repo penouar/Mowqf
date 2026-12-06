@@ -4,7 +4,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { api, shrinkImage, useConfig } from '@/lib/client';
-import { Btn, Icon, SpeakBtn, Toaster, toast } from '@/components/ui';
+import { BrandMark, PoweredByCih, Btn, Icon, SpeakBtn, Toaster, toast } from '@/components/ui';
 import { DISTRICTS } from '@/lib/geo';
 
 type Role = 'WORKER' | 'EMPLOYER';
@@ -107,8 +107,12 @@ function Onboarding() {
   }
 
   return (
-    <main className="min-h-screen max-w-md mx-auto flex flex-col gap-gutter-lg p-gutter-xl">
+    <main className="min-h-screen max-w-md md:max-w-lg mx-auto flex flex-col gap-gutter-lg p-gutter-xl">
       <Toaster />
+      <div className="flex flex-col items-center gap-gutter-sm pt-gutter-sm">
+        <BrandMark size={64} />
+        <PoweredByCih size="sm" />
+      </div>
       <a href="/" className="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container font-label text-label-sm"><Icon name="arrow_forward" />رجوع</a>
       <div className="grid gap-gutter-xs" style={{ gridTemplateColumns: `repeat(${totalSteps}, 1fr)` }}>
         {Array.from({ length: totalSteps }).map((_, i) => <div key={i} className={`h-1.5 rounded-full ${i < step ? 'bg-light-primary' : 'bg-light-surface-container'}`} />)}

@@ -12,7 +12,7 @@ export function Icon({ name, className = '', fill = false }: { name: string; cla
 
 // Mowqf app icon (navy rounded square with the M + orange check).
 export function BrandMark({ size = 40, className = '' }: { size?: number; className?: string }) {
-  return <img src="/brand/icon-192.png" alt="Mowqf" width={size} height={size} style={{ width: size, height: size }} className={`shrink-0 select-none ${className}`} draggable={false} />;
+  return <img src={size > 96 ? "/brand/icon-512.png" : "/brand/icon-192.png"} alt="Mowqf" width={size} height={size} style={{ width: size, height: size }} className={`shrink-0 select-none ${className}`} draggable={false} />;
 }
 
 // Partner lockup: "Powered by" + official CIH Bank logo, always on a white pill so the logo keeps its colours.
@@ -63,8 +63,8 @@ export function Pill({ children, className = 'bg-light-surface-variant text-ligh
 export function Sheet({ open, onClose, title, children, tone }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; tone?: 'error' }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 bg-light-on-surface/50 flex items-end justify-center" onClick={onClose}>
-      <div className="w-full max-w-md rounded-t-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md animate-rise max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 bg-light-on-surface/50 flex items-end md:items-center justify-center md:p-gutter-xl" onClick={onClose}>
+      <div className="w-full max-w-md md:max-w-lg rounded-t-xl md:rounded-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md animate-rise max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between gap-gutter-sm">
           <h2 className={`font-headline text-headline-md ${tone === 'error' ? 'text-light-error' : 'text-light-on-surface'}`}>{title}</h2>
           <button type="button" onClick={onClose} className="w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center shrink-0" aria-label="close">
@@ -180,8 +180,8 @@ export function CihChip({ tone = 'tonal' }: { tone?: 'tonal' | 'plain' }) {
     <>
       <button type="button" onClick={() => setOpen(true)}
         aria-label="CIH Bank · API log"
-        className={`inline-flex items-center gap-gutter-xs px-gutter-sm h-8 rounded-full bg-light-surface-container-lowest border ${tone === 'tonal' ? 'border-light-secondary' : 'border-light-outline-variant'}`}>
-        <img src="/brand/cih-bank.png" alt="CIH Bank" style={{ height: 12, width: 'auto' }} draggable={false} />
+        className={`inline-flex items-center gap-gutter-xs px-gutter-md h-9 rounded-full bg-light-surface-container-lowest border ${tone === 'tonal' ? 'border-light-secondary' : 'border-light-outline-variant'}`}>
+        <img src="/brand/cih-bank.png" alt="CIH Bank" style={{ height: 15, width: 'auto' }} draggable={false} />
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title="CIH API · live">
         <div className="flex flex-col gap-gutter-sm" dir="ltr">
@@ -217,17 +217,17 @@ export function MapSvg({ work, pickup, onPick, mode, labels, heightClass = 'h-44
   return (
     <div onClick={click} className={`relative w-full ${heightClass} rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low ${onPick ? 'cursor-crosshair' : ''}`}>
       <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio="none" className="w-full h-full">
-        <rect width="360" height="180" fill="#EBEFEA" />
+        <rect width="360" height="180" fill="#E8ECF3" />
         <path d="M0 50 Q 120 40 360 75" stroke="#FFFFFF" strokeWidth="6" fill="none" />
         <path d="M0 130 Q 180 115 360 140" stroke="#FFFFFF" strokeWidth="5" fill="none" />
         <path d="M90 0 L 115 180" stroke="#FFFFFF" strokeWidth="5" fill="none" />
         <path d="M245 0 L 220 180" stroke="#FFFFFF" strokeWidth="6" fill="none" />
         {[{ t: 'المعاريف', ...toSvg(33.585, -7.635) }, { t: 'سيدي معروف', ...toSvg(33.53, -7.64) }, { t: 'بوسكورة', ...toSvg(33.47, -7.65) }, { t: 'برشيد', ...toSvg(33.27, -7.58) }, { t: 'عين السبع', ...toSvg(33.6, -7.53) }].map((d) => (
-          <text key={d.t} x={d.x + 8} y={d.y + 4} fill="#6F7A73" fontSize="10" fontFamily="Noto Sans Arabic">{d.t}</text>
+          <text key={d.t} x={d.x + 8} y={d.y + 4} fill="#737B8E" fontSize="10" fontFamily="Noto Sans Arabic">{d.t}</text>
         ))}
-        <path d={`M${p.x} ${p.y} Q ${(p.x + w.x) / 2} ${Math.min(p.y, w.y) - 20} ${w.x} ${w.y}`} stroke="#00523A" strokeWidth="2.5" strokeDasharray="5 3" fill="none" />
-        <g transform={`translate(${w.x}, ${w.y})`}><circle r="14" fill="#00523A" fillOpacity={mode === 'work' ? 0.3 : 0.18} /><circle r="7" fill="#00523A" stroke="#FFFFFF" strokeWidth="2" /></g>
-        <g transform={`translate(${p.x}, ${p.y})`}><circle r="12" fill="#006399" fillOpacity={mode === 'pickup' ? 0.3 : 0.18} /><circle r="6" fill="#006399" stroke="#FFFFFF" strokeWidth="2" /></g>
+        <path d={`M${p.x} ${p.y} Q ${(p.x + w.x) / 2} ${Math.min(p.y, w.y) - 20} ${w.x} ${w.y}`} stroke="#13213F" strokeWidth="2.5" strokeDasharray="5 3" fill="none" />
+        <g transform={`translate(${w.x}, ${w.y})`}><circle r="14" fill="#13213F" fillOpacity={mode === 'work' ? 0.3 : 0.18} /><circle r="7" fill="#13213F" stroke="#FFFFFF" strokeWidth="2" /></g>
+        <g transform={`translate(${p.x}, ${p.y})`}><circle r="12" fill="#F08A1A" fillOpacity={mode === 'pickup' ? 0.3 : 0.18} /><circle r="6" fill="#F08A1A" stroke="#FFFFFF" strokeWidth="2" /></g>
       </svg>
       {labels && (
         <>
@@ -241,7 +241,7 @@ export function MapSvg({ work, pickup, onPick, mode, labels, heightClass = 'h-44
 
 export function QrCode({ value, size = 208 }: { value: string; size?: number }) {
   const [src, setSrc] = useState('');
-  useEffect(() => { QRCode.toDataURL(value, { margin: 1, width: size * 2, color: { dark: '#181D1A', light: '#FFFFFF' } }).then(setSrc); }, [value, size]);
+  useEffect(() => { QRCode.toDataURL(value, { margin: 1, width: size * 2, color: { dark: '#141B2B', light: '#FFFFFF' } }).then(setSrc); }, [value, size]);
   return src ? <img src={src} width={size} height={size} alt="QR" /> : <div style={{ width: size, height: size }} />;
 }
 

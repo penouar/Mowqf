@@ -32,7 +32,7 @@ export default function Account() {
   };
   if (!me) return null;
   return (
-    <section className="p-gutter-lg flex flex-col gap-gutter-lg">
+    <section className="w-full max-w-3xl mx-auto p-gutter-lg lg:pt-gutter-xl flex flex-col gap-gutter-lg">
       <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
         <div className="flex items-center justify-between gap-gutter-sm">
           <div className="flex items-center gap-gutter-md">
