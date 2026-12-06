@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" id="doc-root"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mowqf — Worker App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#006399',
+        'success': '#00523A',
+        'warning': '#B45309',
+        'light-primary': '#00523A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#046C4E',
+        'light-on-primary-container': '#95EAC4',
+        'light-secondary': '#006399',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7BC2FF',
+        'light-on-secondary-container': '#004F7B',
+        'light-tertiary': '#76312B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#944841',
+        'light-on-tertiary-container': '#FFCDC8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF6',
+        'light-on-background': '#181D1A',
+        'light-surface': '#F7FAF6',
+        'light-surface-dim': '#D7DBD7',
+        'light-surface-bright': '#F7FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F0',
+        'light-surface-container': '#EBEFEA',
+        'light-surface-container-high': '#E5E9E5',
+        'light-surface-container-highest': '#E0E3DF',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#DAE5DD',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7A73',
+        'light-outline-variant': '#BEC9C1',
+        'light-inverse-surface': '#2D312F',
+        'light-inverse-on-surface': '#EEF2ED',
+        'light-inverse-primary': '#82D7B2',
+        'dark-primary': '#82D7B2',
+        'dark-on-primary': '#003827',
+        'dark-primary-container': '#046C4E',
+        'dark-on-primary-container': '#95EAC4',
+        'dark-secondary': '#94CCFF',
+        'dark-on-secondary': '#003352',
+        'dark-secondary-container': '#0168A0',
+        'dark-on-secondary-container': '#C9E3FF',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#591B17',
+        'dark-tertiary-container': '#944841',
+        'dark-on-tertiary-container': '#FFCDC8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101412',
+        'dark-on-background': '#E0E3DF',
+        'dark-surface': '#101412',
+        'dark-surface-dim': '#101412',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0D',
+        'dark-surface-container-low': '#181D1A',
+        'dark-surface-container': '#1C211E',
+        'dark-surface-container-high': '#262B28',
+        'dark-surface-container-highest': '#313633',
+        'dark-on-surface': '#E0E3DF',
+        'dark-surface-variant': '#3F4943',
+        'dark-on-surface-variant': '#BEC9C1',
+        'dark-outline': '#88938C',
+        'dark-outline-variant': '#3F4943',
+        'dark-inverse-surface': '#E0E3DF',
+        'dark-inverse-on-surface': '#2D312F',
+        'dark-inverse-primary': '#036C4E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'title': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"Noto Sans Arabic"', 'sans-serif'],
+        'label': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Worker-Only Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-xs">
+      <button id="worker-switch-btn" type="button" class="flex items-center gap-gutter-xs text-start rounded-md p-1 hover:bg-light-surface-container-low">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">handyman</span>
+        </span>
+        <div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">موقف</span>
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">expand_more</span>
+          </div>
+          <p id="active-worker-label" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">حميد · فضي ⭐ 4.9</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="cih-chip-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-secondary border border-light-outline-variant font-mono text-mono-sm">CIH</button>
+        <button id="help-btn" type="button" aria-label="مساعدة" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        </button>
+        <button id="global-speak-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="قرا بصوت عالي" class="speak-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: WORKER JOBS FEED (🔨 خدمة) ==================== -->
+    <main id="view-worker-feed" class="app-view flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">خدمات قريبة ليك</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant tabular-nums">الدار البيضاء · ضمن 50 كلم</p>
+        </div>
+        <button id="available-today-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-sm">
+          متاح اليوم ✓
+        </button>
+      </div>
+
+      <!-- Quick Icon Filters -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-primary text-light-primary font-label text-label-sm shrink-0">الكل</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">اليوم</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">قريب ليا</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">مهاراتي</button>
+      </div>
+
+      <!-- Job Card 1: Painter -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-light-surface-container-low text-light-primary shrink-0">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">format_paint</span>
+            </span>
+            <div>
+              <div class="flex items-center gap-gutter-xs">
+                <h2 class="font-title text-title-md text-light-on-surface">صباغ — سيدي معروف</h2>
+                <span class="px-gutter-xs py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">دعوة خاصة</span>
+              </div>
+              <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2.4 كلم · غدا 08:00</p>
+            </div>
+          </div>
+          <button data-speak="صباغ فسيدي معروف، ميتين درهم للنهار، ثلاثة أيام، الخلصة مضمونة" type="button" aria-label="قرا الخدمة" class="speak-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+          </button>
+        </header>
+
+        <div class="flex items-center justify-between">
+          <p class="font-display text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">200 درهم</p>
+          <span class="font-label text-label-lg text-light-on-surface-variant tabular-nums">لليوم · 3 أيام</span>
+        </div>
+
+        <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>الخلصة مضمونة</span>
+          </span>
+          <button id="open-detail-1" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-lg shrink-0">شوف التفاصيل</button>
+        </footer>
+      </article>
+
+      <!-- Job Card 2: Bulk Agriculture -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-light-surface-container-low text-light-primary shrink-0">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">agriculture</span>
+            </span>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">خدمة الفلاحة — برشيد</h2>
+              <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums">12 خدام · النقل موفّر</p>
+            </div>
+          </div>
+          <button data-speak="خدمة الفلاحة فبرشيد، مية وعشرين درهم للنهار، طناش خدام، النقل موفر" type="button" aria-label="قرا الخدمة" class="speak-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+          </button>
+        </header>
+
+        <div class="flex items-center justify-between">
+          <p class="font-display text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">120 درهم</p>
+          <span class="font-label text-label-lg text-light-on-surface-variant tabular-nums">لليوم · 5 أيام</span>
+        </div>
+
+        <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>الخلصة مضمونة</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">⭐ 4.8 · ضيعة أطلس</span>
+        </footer>
+      </article>
+    </main>
+
+    <!-- ==================== VIEW 2: WORKER JOB DETAIL ==================== -->
+    <main id="view-worker-detail" class="app-view hidden flex-1 px-page-margin pt-gutter-lg flex-col gap-gutter-md">
+      <button id="back-to-feed" type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        <span>رجوع للخدمات</span>
+      </button>
+
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <p class="font-display text-display-lg text-light-primary tabular-nums">200 درهم</p>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">🔒 الخلصة مضمونة</span>
+        </div>
+        <p class="font-label text-label-lg text-light-on-surface tabular-nums">صباغ — سيدي معروف · 3 أيام (المجموع 600 درهم)</p>
+        <ul class="flex flex-col gap-gutter-sm text-body-md border-t border-light-outline-variant pt-gutter-sm">
+          <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-light-primary">schedule</span><span>الساعات: 08:00 إلى 16:00</span></li>
+          <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-light-primary">construction</span><span>الصباغة والأدوات متوفرة</span></li>
+          <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-light-primary">restaurant</span><span>وجبة الغداء موفرة</span></li>
+          <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-light-secondary">shield</span><span>إلى لغى المشغل من بعد الوصول، كتخلص فـ 50%</span></li>
+        </ul>
+      </section>
+
+      <!-- Two-pin Map -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="relative w-full h-32 rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+          <svg viewBox="0 0 340 128" class="w-full h-full">
+            <path d="M0 44 H340 M0 88 H340 M85 0 V128 M170 0 V128 M255 0 V128" stroke="#BEC9C1" stroke-width="1" stroke-dasharray="4 4" fill="none"></path>
+            <path d="M95 92 Q170 55 245 38" stroke="#00523A" stroke-width="3" stroke-dasharray="5 3" fill="none"></path>
+          </svg>
+          <div style="left: 28%; top: 75%;" class="absolute -translate-x-1/2 -translate-y-full px-1.5 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">نقطة التجمع</div>
+          <div style="left: 72%; top: 38%;" class="absolute -translate-x-1/2 -translate-y-full px-1.5 py-0.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">مكان الخدمة</div>
+        </div>
+        <p class="font-body text-label-sm text-light-on-surface-variant">التجمع: محطة الترامواي سيدي معروف على 07:45</p>
+      </section>
+
+      <button id="apply-job-btn" type="button" class="w-full min-h-[56px] rounded-md bg-light-primary text-light-on-primary font-headline text-title-md">بغيت هاد الخدمة ✓</button>
+    </main>
+
+    <!-- ==================== VIEW 3: WORKER MY JOBS (📋 خدماتي) ==================== -->
+    <main id="view-worker-myjobs" class="app-view hidden flex-1 px-page-margin pt-gutter-lg flex-col gap-gutter-md">
+      <h1 class="font-headline text-headline-md text-light-on-surface">خدماتي</h1>
+
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md">صباغ — سيدي معروف</h2>
+            <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums">النهار 1 من 3 · 200 درهم/نهار</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">🔒 محجوز CIH</span>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-xs text-label-sm font-label border-t border-light-outline-variant pt-gutter-sm">
+          <li class="text-light-primary">✓ 1. تقدمتي للخدمة</li>
+          <li class="text-light-primary">✓ 2. تقبلتي من المشغل</li>
+          <li class="text-light-primary">🔒 3. الفلوس محجوزة عند CIH (600 درهم)</li>
+          <li id="mj-step-4" class="text-light-secondary">● 4. وصلت لمكان العمل (GPS / QR)</li>
+          <li class="text-light-on-surface-variant">○ 5. ساليـت الخدمة</li>
+          <li class="text-light-on-surface-variant">○ 6. تخلصتي فـ CIH</li>
+        </ol>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="checkin-gps-btn" type="button" class="min-h-[56px] rounded-md bg-light-primary text-light-on-primary font-headline text-title-md">وصلت ✅</button>
+          <button id="checkin-qr-btn" type="button" class="min-h-[56px] rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-lg">سكان QR</button>
+        </div>
+
+        <!-- Working & Fast-Forward Demo Release -->
+        <div id="mj-release-box" class="hidden rounded-md bg-light-surface-variant text-light-primary p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-title-md">✅ خدام دابا · مؤمّن</span>
+            <button id="fast-forward-pay" type="button" class="px-gutter-sm py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">⏩ استلام الأجر</button>
+          </div>
+          <p class="font-body text-label-sm tabular-nums">الفلوس كتوصل فـ 01:59:30 إلى ما كان حتى مشكل.</p>
+        </div>
+
+        <button id="dispute-btn" type="button" class="w-full min-h-[48px] rounded-md bg-light-error-container text-light-on-error-container font-label text-label-lg">⚠️ بلّغ على مشكل</button>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 4: WORKER PAID CELEBRATION & RATING ==================== -->
+    <main id="view-worker-paid" class="app-view hidden flex-1 px-page-margin pt-gutter-lg flex-col items-center text-center gap-gutter-lg">
+      <section class="w-full rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col items-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-surface-container-lowest text-light-primary">
+          <span class="material-symbols-outlined text-display-lg" aria-hidden="true">check_circle</span>
+        </span>
+        <p class="font-display text-display-lg tabular-nums">+200 درهم</p>
+        <h2 class="font-headline text-headline-md">تخلصتي! الفلوس دخلات لحساب CIH ديالك</h2>
+        <p class="font-label text-label-lg">100% من أجرك · 0 درهم رسوم</p>
+      </section>
+
+      <section class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-headline text-title-md">كيفاش كانت الخدمة مع سلمى؟</h3>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" class="rate-face min-h-[64px] rounded-lg bg-light-surface-container-low border border-light-outline-variant font-headline text-headline-md">😞</button>
+          <button type="button" class="rate-face min-h-[64px] rounded-lg bg-light-surface-container-low border border-light-outline-variant font-headline text-headline-md">😐</button>
+          <button type="button" class="rate-face min-h-[64px] rounded-lg bg-light-surface-variant border-2 border-light-primary font-headline text-headline-md">😀</button>
+        </div>
+        <button id="go-to-money-btn" type="button" class="w-full min-h-[56px] rounded-md bg-light-primary text-light-on-primary font-headline text-title-md">شوف فلوسي فـ CIH</button>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 5: WORKER MY MONEY (💰 فلوسي) ==================== -->
+    <main id="view-worker-money" class="app-view hidden flex-1 px-page-margin pt-gutter-lg flex-col gap-gutter-md">
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-lg text-light-on-surface-variant">الرصيد فـ CIH (N2)</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">فضي · 6 خدمات للذهب</span>
+        </div>
+        <p id="wallet-balance" class="font-display text-display-lg text-light-primary tabular-nums">1,400.00 درهم</p>
+        <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+          <div class="h-full bg-light-primary rounded-full" style="width: 28%;"></div>
+        </div>
+      </section>
+
+      <!-- Cardless ATM -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md">سحب من الكيشي بلا كارطة</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant">رسوم CIH: 3 درهم</span>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-xs">
+          <button type="button" data-amt="100" class="atm-amt py-gutter-sm rounded-md bg-light-surface-container font-label text-label-lg tabular-nums">100</button>
+          <button type="button" data-amt="200" class="atm-amt py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg tabular-nums">200</button>
+          <button type="button" data-amt="500" class="atm-amt py-gutter-sm rounded-md bg-light-surface-container font-label text-label-lg tabular-nums">500</button>
+          <button type="button" data-amt="1400" class="atm-amt py-gutter-sm rounded-md bg-light-surface-container font-label text-label-lg">الكل</button>
+        </div>
+        <button id="atm-gen-btn" type="button" class="w-full min-h-[56px] rounded-md bg-light-secondary text-light-on-secondary font-headline text-title-md">توليد كود السحب (OTP: 123456)</button>
+        <div id="atm-code-result" class="hidden rounded-md bg-light-surface-variant text-light-primary p-gutter-md text-center">
+          <p class="font-label text-label-sm">كود السحب (صالح 30 دقيقة)</p>
+          <p dir="ltr" class="font-mono text-display-lg tracking-widest tabular-nums">849 210</p>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between">
+        <div>
+          <h3 class="font-headline text-title-md">هادي حجة ديال المدخول ديالك</h3>
+          <p class="font-body text-label-sm text-light-on-surface-variant tabular-nums">34 خدمة · 8,400 درهم مجموع</p>
+        </div>
+        <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">verified</span>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 6: WORKER ONBOARDING ==================== -->
+    <main id="view-onboarding" class="app-view hidden flex-1 px-page-margin pt-gutter-lg flex-col gap-gutter-md">
+      <h1 class="font-headline text-headline-lg">تسجيل حساب عامل + CIH N2</h1>
+      <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <p class="font-label text-label-lg">1. رقم الهاتف (+212 661234567) · OTP: 123456</p>
+        <p class="font-label text-label-lg">2. مسح لاكارط (CIN: BK482910) + سيلفي ✅</p>
+        <p class="font-label text-label-lg text-light-primary">3. حساب CIH ديالك واجد (N2 · 5,000 درهم) ✅</p>
+        <button id="finish-onboard-btn" type="button" class="w-full min-h-[56px] rounded-md bg-light-primary text-light-on-primary font-headline text-title-md">دخول للخدمات</button>
+      </div>
+    </main>
+
+    <!-- Worker 3-Tab Bottom Bar -->
+    <nav id="worker-bottom-bar" aria-label="تنقل العامل" class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg grid grid-cols-3 gap-gutter-sm">
+      <button type="button" data-tab="view-worker-feed" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-primary border-t-4 border-light-primary">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">handyman</span>
+        <span class="font-label text-label-lg">خدمة</span>
+      </button>
+      <button type="button" data-tab="view-worker-myjobs" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">assignment</span>
+        <span class="font-label text-label-lg">خدماتي</span>
+      </button>
+      <button type="button" data-tab="view-worker-money" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label text-label-lg">فلوسي</span>
+      </button>
+    </nav>
+
+    <!-- Worker Demo Switcher -->
+    <div id="worker-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-[390px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-md">تبديل حساب العامل</h3>
+          <button id="close-worker-modal" type="button"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <button type="button" data-w="حميد · فضي ⭐ 4.9" class="w-pick w-full text-start px-gutter-md py-gutter-md rounded-md bg-light-surface-variant text-light-primary font-label text-label-lg">👷 حميد (صباغ · كهربائي)</button>
+        <button type="button" data-w="يوسف · ذهبي ⭐ 5.0" class="w-pick w-full text-start px-gutter-md py-gutter-md rounded-md bg-light-surface-container font-label text-label-lg">👷 يوسف (بنّاي · زلّايجي)</button>
+        <button type="button" data-w="عبد الله · برونز ⭐ 4.7" class="w-pick w-full text-start px-gutter-md py-gutter-md rounded-md bg-light-surface-container font-label text-label-lg">👷 عبد الله (فلاحة · حمل)</button>
+        <button type="button" id="open-onboard-pick" class="w-full text-start px-gutter-md py-gutter-md rounded-md bg-light-surface-container font-label text-label-lg">🆕 تسجيل عامل جديد (CIN + CIH N2)</button>
+      </div>
+    </div>
+
+    <!-- CIH & Help Modals -->
+    <div id="cih-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-[390px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between"><h3 class="font-headline text-title-md">CIH Sandbox API</h3><button id="close-cih" type="button"><span class="material-symbols-outlined">close</span></button></div>
+        <p class="font-mono text-mono-sm text-light-primary">PreCreate / Activate / Upgrade N2 · Functional on mock</p>
+        <p class="font-mono text-mono-sm text-light-primary">MerchantToWallet / Balance / Historic · Functional on mock</p>
+        <p class="font-mono text-mono-sm text-light-secondary">Retrait GAB / Virement / Consent · Simulated</p>
+      </div>
+    </div>
+
+    <div id="help-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-[390px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between"><h3 class="font-headline text-title-md">مساعدة موقف (بالدارجة)</h3><button id="close-help" type="button"><span class="material-symbols-outlined">close</span></button></div>
+        <button type="button" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">📞 عيط لينا: 0522-00-00-00</button>
+        <button type="button" class="w-full min-h-[48px] rounded-md bg-light-surface-container font-label text-label-lg">💬 واتساب موقف</button>
+      </div>
+    </div>
+
+    <!-- Dispute Modal -->
+    <div id="dispute-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-[390px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between"><h3 class="font-headline text-title-md">⚠️ بلّغ على مشكل</h3><button id="close-dispute" type="button"><span class="material-symbols-outlined">close</span></button></div>
+        <p class="font-mono text-mono-sm bg-light-surface-container-low p-gutter-sm rounded-md">طوارئ المغرب: الشرطة 19 · الدرك 177 · الوقاية المدنية 15</p>
+        <button id="send-dispute" type="button" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">إرسال البلاغ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let balance = 1400;
+      const views = document.querySelectorAll('.app-view');
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const bottomBar = document.getElementById('worker-bottom-bar');
+
+      function showView(id) {
+        views.forEach(v => {
+          v.classList.toggle('hidden', v.id !== id);
+          v.classList.toggle('flex', v.id === id);
+        });
+        navTabs.forEach(t => {
+          const active = t.getAttribute('data-tab') === id;
+          t.className = active
+            ? 'nav-tab flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-primary border-t-4 border-light-primary'
+            : 'nav-tab flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-on-surface-variant';
+        });
+        bottomBar.classList.toggle('hidden', id === 'view-onboarding');
+      }
+
+      navTabs.forEach(t => t.addEventListener('click', () => showView(t.getAttribute('data-tab'))));
+      document.getElementById('open-detail-1').addEventListener('click', () => showView('view-worker-detail'));
+      document.getElementById('back-to-feed').addEventListener('click', () => showView('view-worker-feed'));
+      document.getElementById('apply-job-btn').addEventListener('click', () => showView('view-worker-myjobs'));
+
+      const triggerCheckin = () => {
+        document.getElementById('mj-step-4').textContent = '✓ 4. وصلت لمكان العمل (08:02)';
+        document.getElementById('mj-step-4').className = 'text-light-primary';
+        document.getElementById('mj-release-box').classList.remove('hidden');
+      };
+      document.getElementById('checkin-gps-btn').addEventListener('click', triggerCheckin);
+      document.getElementById('checkin-qr-btn').addEventListener('click', triggerCheckin);
+
+      document.getElementById('fast-forward-pay').addEventListener('click', () => {
+        balance += 200;
+        document.getElementById('wallet-balance').textContent = `${balance.toLocaleString('en-US')}.00 درهم`;
+        showView('view-worker-paid');
+      });
+      document.getElementById('go-to-money-btn').addEventListener('click', () => showView('view-worker-money'));
+      document.getElementById('atm-gen-btn').addEventListener('click', () => document.getElementById('atm-code-result').classList.remove('hidden'));
+
+      const wModal = document.getElementById('worker-modal');
+      document.getElementById('worker-switch-btn').addEventListener('click', () => wModal.classList.remove('hidden'));
+      document.getElementById('close-worker-modal').addEventListener('click', () => wModal.classList.add('hidden'));
+      document.querySelectorAll('.w-pick').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('active-worker-label').textContent = btn.getAttribute('data-w');
+          wModal.classList.add('hidden');
+          showView('view-worker-feed');
+        });
+      });
+      document.getElementById('open-onboard-pick').addEventListener('click', () => { wModal.classList.add('hidden'); showView('view-onboarding'); });
+      document.getElementById('finish-onboard-btn').addEventListener('click', () => showView('view-worker-feed'));
+
+      document.getElementById('cih-chip-btn').addEventListener('click', () => document.getElementById('cih-modal').classList.remove('hidden'));
+      document.getElementById('close-cih').addEventListener('click', () => document.getElementById('cih-modal').classList.add('hidden'));
+      document.getElementById('help-btn').addEventListener('click', () => document.getElementById('help-modal').classList.remove('hidden'));
+      document.getElementById('close-help').addEventListener('click', () => document.getElementById('help-modal').classList.add('hidden'));
+      document.getElementById('dispute-btn').addEventListener('click', () => document.getElementById('dispute-modal').classList.remove('hidden'));
+      document.getElementById('close-dispute').addEventListener('click', () => document.getElementById('dispute-modal').classList.add('hidden'));
+      document.getElementById('send-dispute').addEventListener('click', () => document.getElementById('dispute-modal').classList.add('hidden'));
+
+      document.querySelectorAll('.speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-speak') || 'مرحبا بيك فموقف';
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-MA'; window.speechSynthesis.speak(u); } catch (e) {}
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

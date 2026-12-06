@@ -1,0 +1,2218 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقف — تطبيق المشغّل التفاعلي</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#006399',
+        'success': '#00523A',
+        'warning': '#B45309',
+        'light-primary': '#00523A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#046C4E',
+        'light-on-primary-container': '#95EAC4',
+        'light-secondary': '#006399',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7BC2FF',
+        'light-on-secondary-container': '#004F7B',
+        'light-tertiary': '#76312B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#944841',
+        'light-on-tertiary-container': '#FFCDC8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF6',
+        'light-on-background': '#181D1A',
+        'light-surface': '#F7FAF6',
+        'light-surface-dim': '#D7DBD7',
+        'light-surface-bright': '#F7FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F0',
+        'light-surface-container': '#EBEFEA',
+        'light-surface-container-high': '#E5E9E5',
+        'light-surface-container-highest': '#E0E3DF',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#DAE5DD',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7A73',
+        'light-outline-variant': '#BEC9C1',
+        'light-inverse-surface': '#2D312F',
+        'light-inverse-on-surface': '#EEF2ED',
+        'light-inverse-primary': '#82D7B2',
+        'dark-primary': '#82D7B2',
+        'dark-on-primary': '#003827',
+        'dark-primary-container': '#046C4E',
+        'dark-on-primary-container': '#95EAC4',
+        'dark-secondary': '#94CCFF',
+        'dark-on-secondary': '#003352',
+        'dark-secondary-container': '#0168A0',
+        'dark-on-secondary-container': '#C9E3FF',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#591B17',
+        'dark-tertiary-container': '#944841',
+        'dark-on-tertiary-container': '#FFCDC8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101412',
+        'dark-on-background': '#E0E3DF',
+        'dark-surface': '#101412',
+        'dark-surface-dim': '#101412',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0D',
+        'dark-surface-container-low': '#181D1A',
+        'dark-surface-container': '#1C211E',
+        'dark-surface-container-high': '#262B28',
+        'dark-surface-container-highest': '#313633',
+        'dark-on-surface': '#E0E3DF',
+        'dark-surface-variant': '#3F4943',
+        'dark-on-surface-variant': '#BEC9C1',
+        'dark-outline': '#88938C',
+        'dark-outline-variant': '#3F4943',
+        'dark-inverse-surface': '#E0E3DF',
+        'dark-inverse-on-surface': '#2D312F',
+        'dark-inverse-primary': '#036C4E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'title': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"Noto Sans Arabic"', 'sans-serif'],
+        'label': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.25s ease-in-out 2;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- App Shell (Mobile-First 390px centered, expands cleanly on larger screens) -->
+  <div id="app-root" class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative border-x border-light-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Top Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <!-- Brand + Demo Switcher -->
+      <button type="button" id="btn-demo-switcher" class="flex items-center gap-gutter-sm text-start rounded-md py-gutter-xs px-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="brand.name">موقف</span>
+            <span class="px-gutter-xs py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm" id="header-persona-badge">سلمى</span>
+          </div>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" id="header-persona-sub" data-i18n="header.switch_hint">بدّل الحساب</span>
+        </div>
+      </button>
+
+      <!-- Global Controls: CIH Demo Chip, Language Toggle, Help -->
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" id="btn-cih-chip" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="mono-sm">CIH</span>
+        </button>
+
+        <button type="button" id="btn-lang-toggle" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">translate</span>
+          <span data-design-text-token="label-sm" id="lang-toggle-label">FR</span>
+        </button>
+
+        <button type="button" id="btn-help" aria-label="المساعدة" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-error" aria-hidden="true">support_agent</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content Area -->
+    <main class="flex-1 pb-24">
+
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="view-home" class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Launch Offer Banner (Dismissable) -->
+        <div id="launch-banner" class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm border border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">celebration</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="home.launch_title">عرض الإطلاق: 0 درهم رسوم موقف</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm" data-i18n="home.launch_sub">الخدام كياخد الخلصة كاملة 100%</span>
+            </div>
+          </div>
+          <button type="button" id="btn-dismiss-banner" aria-label="إغلاق" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-light-surface-container-lowest/30 shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary CTA: + New Job -->
+        <button type="button" id="btn-home-new-job" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg" data-i18n="home.new_job_cta">+ خدمة جديدة</span>
+        </button>
+
+        <!-- Needs Action Highlighted Band -->
+        <div id="home-needs-action" class="rounded-lg bg-light-error-container/60 border border-light-error/30 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs text-light-on-error-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notification_important</span>
+              <span class="font-headline text-label-lg" data-design-text-token="label-lg" data-i18n="home.needs_action">خاصك تدخل دابا</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums" data-design-text-token="label-sm" id="needs-action-count">2</span>
+          </div>
+          <div id="needs-action-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Rehire Shortcuts -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="home.rehire_title">عاود خدم معاهم بسرعة</h2>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm" data-i18n="home.rehire_time">أقل من 30 ثانية</span>
+          </div>
+          <div id="rehire-list" class="grid grid-cols-1 gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 12-Service InDrive-style Grid -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="home.services_title">اختار نوع الخدمة</h2>
+          <div id="services-grid" class="grid grid-cols-3 gap-gutter-sm items-stretch">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 2: MY JOBS ==================== -->
+      <section id="view-jobs" class="hidden p-gutter-lg flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="jobs.title">خدماتي</h1>
+          <button type="button" id="btn-jobs-new" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm" data-i18n="home.new_job_cta">+ خدمة جديدة</span>
+          </button>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs" id="jobs-filter-bar">
+          <button type="button" data-filter="all" class="job-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm" data-i18n="jobs.filter_all">الكل</span>
+          </button>
+          <button type="button" data-filter="action" class="job-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm" data-i18n="jobs.filter_action">خاصك تدخل</span>
+          </button>
+          <button type="button" data-filter="active" class="job-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm" data-i18n="jobs.filter_active">خدامين / جايين</span>
+          </button>
+          <button type="button" data-filter="past" class="job-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm" data-i18n="jobs.filter_past">تسالا</span>
+          </button>
+        </div>
+
+        <!-- Jobs List -->
+        <div id="my-jobs-list" class="flex flex-col gap-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== SUB-VIEW: POST A JOB ==================== -->
+      <section id="view-post-job" class="hidden p-gutter-lg flex-col gap-gutter-lg">
+        <!-- Contextual Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button type="button" id="btn-post-back" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            <span data-design-text-token="label-sm" data-i18n="common.back">رجوع</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="post.title">خدمة جديدة</h1>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" id="post-cat-badge" data-design-text-token="label-sm">كهربائي</span>
+        </div>
+
+        <!-- 1. Description + Voice + AI Assistant -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <label for="post-desc" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="post.desc_label">وصف الخدمة</label>
+            <button type="button" id="btn-voice-note" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-sm" data-i18n="post.voice_btn">سجّل بالصوت</span>
+            </button>
+          </div>
+          <textarea id="post-desc" rows="3" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md p-gutter-md focus:border-light-primary focus:ring-light-primary" placeholder="مثال: بغيت كهربائي يصلح لوحة الكهرباء فالدار..."></textarea>
+
+          <button type="button" id="btn-ai-improve" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" data-i18n="post.ai_btn">حسّن الطلب بالذكاء الاصطناعي</span>
+          </button>
+
+          <!-- AI Assistant Output (hidden until triggered) -->
+          <div id="ai-output-box" class="hidden flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg" data-i18n="post.ai_missing_title">نقط ناقصين — زيدهم بضغطة وحدة:</span>
+            </div>
+            <div id="ai-missing-chips" class="flex flex-wrap gap-gutter-xs">
+              <!-- Populated by JS -->
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="post-done-means" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="post.done_means_label">كيفاش نعرفو الخدمة كملات (شرط الأداء):</label>
+              <input id="post-done-means" type="text" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm" value="تركيب القاطع الرئيسي وتجربة كل الغرف بلا مشكل">
+            </div>
+            <!-- Read-only Contract Card -->
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">description</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="post.contract_card">بطاقة العقد (غادي يشوفها الخدام بالدارجة):</span>
+              </div>
+              <p id="ai-contract-preview" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Interactive 2-Pin Map -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="post.map_title">البلاصة ونقطة التجمع</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="btn-pin-work" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm" data-i18n="post.pin_work">مكان الخدمة</span>
+              </button>
+              <button type="button" id="btn-pin-pickup" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm" data-i18n="post.pin_pickup">نقطة التجمع</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline SVG Interactive Map (Casablanca / Berrechid) -->
+          <div id="interactive-map" class="relative w-full h-44 rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low cursor-crosshair">
+            <svg viewBox="0 0 360 180" class="w-full h-full" aria-label="خريطة تفاعلية">
+              <rect width="360" height="180" fill="#EBEFEA"></rect>
+              <!-- Roads -->
+              <path d="M0 50 Q 120 40 360 75" stroke="#FFFFFF" stroke-width="6" fill="none"></path>
+              <path d="M0 130 Q 180 115 360 140" stroke="#FFFFFF" stroke-width="5" fill="none"></path>
+              <path d="M90 0 L 115 180" stroke="#FFFFFF" stroke-width="5" fill="none"></path>
+              <path d="M245 0 L 220 180" stroke="#FFFFFF" stroke-width="6" fill="none"></path>
+              <!-- District Labels -->
+              <text x="45" y="35" fill="#6F7A73" font-size="10" font-family="Noto Sans Arabic">المعاريف</text>
+              <text x="160" y="95" fill="#6F7A73" font-size="10" font-family="Noto Sans Arabic">سيدي معروف</text>
+              <text x="275" y="55" fill="#6F7A73" font-size="10" font-family="Noto Sans Arabic">بوسكورة</text>
+              <text x="260" y="160" fill="#6F7A73" font-size="10" font-family="Noto Sans Arabic">برشيد</text>
+              <!-- Work Pin (Emerald) -->
+              <g id="svg-pin-work" transform="translate(170, 82)">
+                <circle cx="0" cy="0" r="14" fill="#00523A" fill-opacity="0.18"></circle>
+                <circle cx="0" cy="0" r="7" fill="#00523A" stroke="#FFFFFF" stroke-width="2"></circle>
+              </g>
+              <!-- Pickup Pin (CIH Blue) -->
+              <g id="svg-pin-pickup" transform="translate(105, 118)">
+                <circle cx="0" cy="0" r="12" fill="#006399" fill-opacity="0.18"></circle>
+                <circle cx="0" cy="0" r="6" fill="#006399" stroke="#FFFFFF" stroke-width="2"></circle>
+              </g>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm" id="map-address-label">المعاريف، الدار البيضاء · نقطة التجمع: محطة الترام</span>
+          </div>
+        </div>
+
+        <!-- 3. Date, Hours, Days & Workers Stepper (Auto Bulk at 10+) -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="post.schedule_title">الوقت وعدد الخدامة</h2>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="post-date" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="post.date_label">التاريخ</label>
+              <input id="post-date" type="date" value="2026-12-10" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm px-gutter-sm py-gutter-sm">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="post-hours" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="post.hours_label">الساعات</label>
+              <select id="post-hours" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm px-gutter-sm py-gutter-sm">
+                <option value="8">08:00 - 17:00 (8h)</option>
+                <option value="6">09:00 - 15:00 (6h)</option>
+                <option value="4">14:00 - 18:00 (4h)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Days & Workers Steppers -->
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+            <div class="rounded-md bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="post.days_label">عدد الأيام</span>
+              <div class="flex items-center justify-between">
+                <button type="button" id="btn-days-minus" class="w-10 h-10 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center font-headline text-title-md">−</button>
+                <span id="post-days-val" class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">1</span>
+                <button type="button" id="btn-days-plus" class="w-10 h-10 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center font-headline text-title-md">+</button>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="post.workers_label">عدد الخدامة</span>
+              <div class="flex items-center justify-between">
+                <button type="button" id="btn-workers-minus" class="w-10 h-10 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center font-headline text-title-md">−</button>
+                <span id="post-workers-val" class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">1</span>
+                <button type="button" id="btn-workers-plus" class="w-10 h-10 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center font-headline text-title-md">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bulk Mode Auto-Notice (Shown when workers >= 10) -->
+          <div id="bulk-mode-banner" class="hidden rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="post.bulk_notice">خدمة جماعية (10+): تحلّو خيارات الفريق والنقل لتحت · مهلة 48 ساعة</span>
+          </div>
+
+          <!-- Multi-day > 6 days notice -->
+          <div id="long-job-banner" class="hidden rounded-md bg-light-surface-variant text-light-primary p-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">date_range</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="post.long_notice">أكثر من 6 أيام: كتحجز غير الأسبوع الأول دابا، والباقي قبل كل أسبوع</span>
+          </div>
+        </div>
+
+        <!-- 4. Bulk & Backup Options -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="post.addons_title">خيارات إضافية للطاقم</h2>
+
+          <!-- Backup Workers (Available for all) -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg" data-i18n="post.backup_title">خدامة احتياط (25 درهم/واحد)</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="post.backup_sub">كيعوّضو أي غياب فدقائق (20 للخدام + 5 لموقف)</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" id="btn-backup-minus" class="w-9 h-9 rounded-md bg-light-surface-container border border-light-outline-variant font-headline text-title-md">−</button>
+              <span id="post-backup-val" class="w-6 text-center font-headline text-title-md tabular-nums" data-design-text-token="title-md">0</span>
+              <button type="button" id="btn-backup-plus" class="w-9 h-9 rounded-md bg-light-surface-container border border-light-outline-variant font-headline text-title-md">+</button>
+            </div>
+          </div>
+
+          <!-- Bulk-only options (shown when >= 10) -->
+          <div id="bulk-addons-group" class="hidden flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+            <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg" data-i18n="post.fav_first">أولوية للمفضلين ديالي (ساعتين قبل)</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="post.fav_first_sub">المفضلين كيوصلهم العرض الأول</span>
+              </div>
+              <input id="chk-fav-first" type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg" data-i18n="post.transport_title">النقل المرخّص (20 درهم/خدام)</span>
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm" data-i18n="post.transport_sub">طوموبيلات مرخّصة، ماشي بيكاب</span>
+              </div>
+              <input id="chk-transport" type="checkbox" class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg" data-i18n="post.autopick_title">اختيار أحسن طاقم أوتوماتيكياً</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="post.autopick_sub">حسب التقييم والانضباط (20% للجداد)</span>
+              </div>
+              <input id="chk-autopick" type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+            </label>
+          </div>
+        </div>
+
+        <!-- 5. InDrive Wage Adjuster + SMIG/SMAG Floor Warning -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="post.wage_title">الأجرة اليومية لكل خدام</span>
+            <span id="post-rec-wage" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">المقترح: 250 درهم</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <button type="button" id="btn-wage-minus" class="h-12 px-gutter-lg rounded-md bg-light-surface-container border border-light-outline-variant font-headline text-title-md tabular-nums hover:bg-light-surface-variant">−10</button>
+            <div class="flex items-center gap-gutter-xs">
+              <input id="post-wage-input" type="number" value="250" class="w-24 text-center rounded-md border border-light-outline-variant bg-light-surface-container-low font-display text-display-lg-mobile text-light-primary tabular-nums py-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg" data-i18n="common.mad">درهم</span>
+            </div>
+            <button type="button" id="btn-wage-plus" class="h-12 px-gutter-lg rounded-md bg-light-surface-container border border-light-outline-variant font-headline text-title-md tabular-nums hover:bg-light-surface-variant">+10</button>
+          </div>
+
+          <p id="wage-speed-hint" class="font-body text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm" data-i18n="post.wage_hint">الخدامة كيقبلو أسرع ملي كتكون الأجرة فوق المعدل</p>
+
+          <!-- Legal Floor Red Warning (hidden unless below SMAG/SMIG) -->
+          <div id="wage-floor-warning" class="hidden rounded-md bg-light-error-container text-light-on-error-container p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">gavel</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg" id="wage-floor-title">أقل من الحد القانوني (SMIG)</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm" id="wage-floor-desc">النشر ممنوع قانونياً (غرامة محتملة بين 25,000 و 30,000 درهم).</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Sticky Live Cost Summary & Publish -->
+        <div class="rounded-lg bg-light-surface-container-lowest border-2 border-light-primary p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" id="summary-wages-label">الأجور (1 × 1 × 250)</span>
+            <span class="font-headline text-title-md tabular-nums" data-design-text-token="title-md" id="summary-wages-val">250 درهم</span>
+          </div>
+          <div id="summary-addons-row" class="hidden items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="post.addons_row">الإضافات (احتياط / نقل)</span>
+            <span class="font-headline text-title-md tabular-nums" data-design-text-token="title-md" id="summary-addons-val">0 درهم</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="post.mowqf_fee">رسوم موقف</span>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="summary-normal-fee" class="font-mono text-mono-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="mono-sm">20 درهم</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm" data-i18n="post.launch_zero">عرض الإطلاق: 0 درهم</span>
+            </div>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center justify-between">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="post.total_lock">المجموع للحجز ف CIH</span>
+            <span class="font-display text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg" id="summary-total-val">250 درهم</span>
+          </div>
+          <p class="font-label text-label-sm text-light-primary text-center" data-design-text-token="label-sm" data-i18n="common.worker_full">الخدام كياخد الخلصة كاملة 100%</p>
+
+          <button type="button" id="btn-publish-job" class="w-full min-h-[48px] mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:bg-light-surface-container disabled:text-light-on-surface-variant transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+            <span data-design-text-token="label-lg" data-i18n="post.publish_btn">نشر الخدمة دابا</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SUB-VIEW: JOB WORKSPACE (Applicants / Escrow / Tracking / Release / Dispute / Cancel / Rate) ==================== -->
+      <section id="view-job-detail" class="hidden p-gutter-lg flex-col gap-gutter-lg">
+        <!-- Contextual Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button type="button" id="btn-detail-back" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            <span data-design-text-token="label-sm" data-i18n="common.back">رجوع</span>
+          </button>
+          <span id="detail-status-chip" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-label text-label-sm"></span>
+        </div>
+
+        <!-- Job Summary Card -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h1 id="detail-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">خدمة الفلاحة — برشيد</h1>
+            <span id="detail-total" class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">14,400 درهم</span>
+          </div>
+          <p id="detail-meta" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">12 خدام · 10 أيام · 120 درهم/نهار</p>
+        </div>
+
+        <!-- Workspace Sub-Tabs -->
+        <div class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container p-gutter-xs rounded-md">
+          <button type="button" data-jtab="crew" class="jtab-btn py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-sm shadow-sm">
+            <span data-design-text-token="label-sm" data-i18n="detail.tab_crew">الطاقم</span>
+          </button>
+          <button type="button" data-jtab="escrow" class="jtab-btn py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm" data-i18n="detail.tab_escrow">الحجز (CIH)</span>
+          </button>
+          <button type="button" data-jtab="day" class="jtab-btn py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm" data-i18n="detail.tab_day">اليوم والأداء</span>
+          </button>
+        </div>
+
+        <!-- JTAB 1: CREW / APPLICANTS -->
+        <div id="jtab-crew" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span id="crew-counter" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">5 تقدّمو · 2 مأكدين / 3 مطلوبين</span>
+            <button type="button" id="btn-auto-pick" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_fix_high</span>
+              <span data-design-text-token="label-sm" data-i18n="detail.autopick_btn">اختيار أحسن طاقم</span>
+            </button>
+          </div>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="detail.privacy_note">رقم تيليفون الخدام محمي وما كيبانش قبل التأكيد</p>
+          <div id="applicants-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+          <button type="button" id="btn-lock-cih" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" data-i18n="detail.lock_cta">أكّد واحجز الخلصة ف CIH</span>
+          </button>
+        </div>
+
+        <!-- JTAB 2: ESCROW LEDGER -->
+        <div id="jtab-escrow" class="hidden flex-col gap-gutter-md">
+          <div class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              <span class="font-headline text-title-md" data-design-text-token="title-md" id="escrow-banner-title">الخلصة محجوزة ف CIH</span>
+            </div>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm" id="escrow-ref-id">REF: CIH-ESC-992410</span>
+          </div>
+
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="detail.ledger_title">سجل الحجز (Escrow Ledger)</h3>
+            <div id="escrow-ledger-list" class="flex flex-col gap-gutter-sm divide-y divide-light-outline-variant">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <button type="button" id="btn-open-cancel-sheet" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-error-container text-light-on-error-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+            <span data-design-text-token="label-lg" data-i18n="detail.cancel_job">إلغاء الخدمة وحساب الاسترجاع</span>
+          </button>
+        </div>
+
+        <!-- JTAB 3: LIVE DAY TRACKING, QR, RELEASE, DISPUTE & RATING -->
+        <div id="jtab-day" class="hidden flex-col gap-gutter-md">
+          <!-- QR + Arrived Counter -->
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md" id="day-arrived-counter">2 / 3 وصلو</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="detail.qr_hint">ورّي الكود للخدامة باش يسجّلو الحضور</span>
+            </div>
+            <button type="button" id="btn-show-qr" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-sm" data-i18n="detail.qr_btn">كود الحضور</span>
+            </button>
+          </div>
+
+          <!-- 2h Auto-Release Countdown Banner (shown after "Job Done") -->
+          <div id="release-countdown-box" class="hidden rounded-lg bg-light-primary-container text-light-on-primary-container p-gutter-lg flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">timer</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="detail.release_in">الخلصة غادي تخرج بوحدها من بعد:</span>
+                  <span id="release-timer-val" class="font-mono text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">01:59:30</span>
+                </div>
+              </div>
+              <button type="button" id="btn-fast-forward" title="تسريع الوقت التجريبي" class="px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">⏩</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" id="btn-pay-now" class="min-h-[44px] rounded-md bg-light-surface-container-lowest text-light-primary font-label text-label-lg">
+                <span data-design-text-token="label-lg" data-i18n="detail.pay_now">خلّص دابا</span>
+              </button>
+              <button type="button" id="btn-report-problem" class="min-h-[44px] rounded-md bg-light-error-container text-light-on-error-container font-label text-label-lg">
+                <span data-design-text-token="label-lg" data-i18n="detail.report_btn">بلّغ على مشكل</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Worker Day Status List -->
+          <div id="day-workers-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Job Done CTA -->
+          <button type="button" id="btn-all-done" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-lg" data-i18n="detail.all_done_btn">الخدمة سالات للجميع</span>
+          </button>
+
+          <!-- Post-Job Rating Section (shown when PAID) -->
+          <div id="post-job-rating-box" class="hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="detail.rate_title">قيّم الطاقم وزيد للمفضلين</h3>
+              <button type="button" id="btn-rate-all-5" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm" data-i18n="detail.rate_all_5">5 نجوم للكل</span>
+              </button>
+            </div>
+            <div id="rating-workers-list" class="flex flex-col gap-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: FAVORITES ==================== -->
+      <section id="view-favorites" class="hidden p-gutter-lg flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="fav.title">المفضلين ديالي</h1>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm" data-i18n="fav.sub">نقاط الولاء ×2 ملي تعاود تخدمهم</span>
+        </div>
+        <div id="favorites-list" class="flex flex-col gap-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PAYMENTS & PAYROLL ==================== -->
+      <section id="view-payments" class="hidden p-gutter-lg flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="pay.title">الخلصات وكشف الأجور</h1>
+          <button type="button" id="btn-export-payroll" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-sm" data-i18n="pay.export_btn">CSV / PDF</span>
+          </button>
+        </div>
+
+        <!-- CIH Account / Wallet Balance Card -->
+        <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm" id="pay-account-type">محفظة CIH للأفراد (المستوى 2)</span>
+            <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm" id="pay-rib-masked">RIB **** 4821</span>
+          </div>
+          <span class="font-display text-display-lg-mobile tabular-nums" data-design-text-token="display-lg-mobile" id="pay-balance-val">4,850.00 درهم</span>
+        </div>
+
+        <!-- Monthly Totals Grid -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="pay.month_paid">المدفوع للخدامة هاد الشهر</span>
+            <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md" id="pay-month-paid">18,650.00 درهم</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="pay.month_fees">رسوم موقف (عرض الإطلاق)</span>
+            <span class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">0.00 درهم</span>
+          </div>
+        </div>
+
+        <!-- Receipts List -->
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="pay.receipts_title">وصولات الأداء (مراجع CIH)</h2>
+        <div id="payments-receipts-list" class="flex flex-col gap-gutter-sm">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ACCOUNT & BUSINESS KYB ==================== -->
+      <section id="view-account" class="hidden p-gutter-lg flex-col gap-gutter-lg">
+        <!-- Profile & Loyalty Card -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-headline-md" id="acc-avatar">س</div>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" id="acc-name">سلمى بنعلي</span>
+                  <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">verified</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" id="acc-city">الدار البيضاء · ⭐ 4.9 (14 خدمة)</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm" id="acc-tier">فضي</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-full bg-light-primary rounded-full w-3/4"></div>
+          </div>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="acc.stay_on_mowqf">البقاء ف موقف كيضمن ليك الحجز ف CIH، دعم النزاعات، وكشف الأجور الرسمي.</p>
+        </div>
+
+        <!-- Business Pro Account (BaaS KYB 5-Step Stepper) -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="acc.biz_title">حساب الشركة (CIH Pro BaaS)</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="acc.biz_sub">لمبالغ فوق 5,000 درهم وموافقة الفريق</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm" data-design-text-token="mono-sm" id="kyb-step-badge">1 / 5</span>
+          </div>
+
+          <!-- 5-Step Progress Bar -->
+          <div class="grid grid-cols-5 gap-gutter-xs" id="kyb-progress-bars">
+            <div class="h-1.5 rounded-full bg-light-primary"></div>
+            <div class="h-1.5 rounded-full bg-light-surface-container"></div>
+            <div class="h-1.5 rounded-full bg-light-surface-container"></div>
+            <div class="h-1.5 rounded-full bg-light-surface-container"></div>
+            <div class="h-1.5 rounded-full bg-light-surface-container"></div>
+          </div>
+
+          <div id="kyb-step-content" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Team Roles (Business) -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="acc.team_title">فريق العمل والصلاحيات</h3>
+          <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+            <span class="font-body text-body-md" data-design-text-token="body-md">كريم التازي (المسؤول)</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm" data-i18n="acc.role_owner">كيوافق فوق 10,000 درهم</span>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs">
+            <span class="font-body text-body-md" data-design-text-token="body-md">نادية العلمي (رئيسة الورش)</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm" data-i18n="acc.role_site">QR الحضور والإنهاء</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent 5-Tab Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-5">
+      <button type="button" data-tab="home" class="nav-tab-btn py-gutter-sm flex flex-col items-center justify-center gap-0.5 text-light-primary border-t-2 border-light-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="nav.home">الرئيسية</span>
+      </button>
+      <button type="button" data-tab="jobs" class="nav-tab-btn py-gutter-sm flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant border-t-2 border-transparent">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="nav.jobs">خدماتي</span>
+      </button>
+      <button type="button" data-tab="favorites" class="nav-tab-btn py-gutter-sm flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant border-t-2 border-transparent">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="nav.favorites">المفضلين</span>
+      </button>
+      <button type="button" data-tab="payments" class="nav-tab-btn py-gutter-sm flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant border-t-2 border-transparent">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="nav.payments">الخلصات</span>
+      </button>
+      <button type="button" data-tab="account" class="nav-tab-btn py-gutter-sm flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant border-t-2 border-transparent">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="nav.account">حسابي</span>
+      </button>
+    </nav>
+
+    <!-- ==================== OVERLAYS & MODALS ==================== -->
+
+    <!-- 1. Funding Summary & 3 Payment Routes Modal -->
+    <div id="modal-funding" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 items-end justify-center">
+      <div class="w-full max-w-md rounded-t-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="fund.title">ملخص حجز الخلصة ف CIH</h2>
+          <button type="button" class="close-modal-btn w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="fund.to_lock">المبلغ المحجوز:</span>
+            <span id="fund-amount-val" class="font-display text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">14,400 درهم</span>
+          </div>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm" data-i18n="common.worker_full">الخدام كياخد الخلصة كاملة 100%</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg" data-i18n="fund.choose_route">اختار طريقة الأداء:</span>
+          <button type="button" data-route="wallet" class="fund-route-btn p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between text-start hover:bg-light-surface-container-low">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg" data-i18n="fund.route_wallet">محفظة CIH للأفراد</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" id="fund-wallet-note">الحد الأقصى 5,000 درهم · WalletToMerchant</span>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">account_balance_wallet</span>
+          </button>
+
+          <button type="button" data-route="pro" class="fund-route-btn p-gutter-md rounded-md border-2 border-light-primary bg-light-surface-container-lowest flex items-center justify-between text-start hover:bg-light-surface-container-low">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg" data-i18n="fund.route_pro">حساب CIH Pro (تحويل فوري)</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="fund.route_pro_sub">موافقة المسؤول فوق 10,000 درهم · BaaS</span>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">domain</span>
+          </button>
+
+          <button type="button" data-route="link" class="fund-route-btn p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between text-start hover:bg-light-surface-container-low">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg" data-i18n="fund.route_link">رابط الأداء CIH (بطاقة بنكية)</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="fund.route_link_sub">بلا حساب CIH · Payment Link</span>
+            </div>
+            <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 6-Box OTP Sheet (123456 Demo Hint) -->
+    <div id="modal-otp" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 items-end justify-center">
+      <div class="w-full max-w-md rounded-t-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" id="otp-modal-title">تأكيد العملية بالـ OTP</h2>
+          <button type="button" class="close-modal-btn w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" id="otp-modal-desc">دخل الكود المرسل لتيليفونك لتأكيد العملية مع CIH.</p>
+
+        <div id="otp-boxes-wrap" class="grid grid-cols-6 gap-gutter-xs" dir="ltr">
+          <input type="text" maxlength="1" value="1" class="otp-box h-12 text-center rounded-md border border-light-outline-variant bg-light-surface-container-low font-mono text-headline-md">
+          <input type="text" maxlength="1" value="2" class="otp-box h-12 text-center rounded-md border border-light-outline-variant bg-light-surface-container-low font-mono text-headline-md">
+          <input type="text" maxlength="1" value="3" class="otp-box h-12 text-center rounded-md border border-light-outline-variant bg-light-surface-container-low font-mono text-headline-md">
+          <input type="text" maxlength="1" value="4" class="otp-box h-12 text-center rounded-md border border-light-outline-variant bg-light-surface-container-low font-mono text-headline-md">
+          <input type="text" maxlength="1" value="5" class="otp-box h-12 text-center rounded-md border border-light-outline-variant bg-light-surface-container-low font-mono text-headline-md">
+          <input type="text" maxlength="1" value="6" class="otp-box h-12 text-center rounded-md border border-light-outline-variant bg-light-surface-container-low font-mono text-headline-md">
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm" data-i18n="otp.hint">كود التجربة: 123456</span>
+          <span id="otp-error-msg" class="hidden font-label text-label-sm text-light-error" data-design-text-token="label-sm">الكود غالط، عاود جرب</span>
+        </div>
+
+        <button type="button" id="btn-confirm-otp" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg" data-i18n="otp.confirm">تأكيد العملية</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Full-Screen Feedback Modal (FR-EG-07) -->
+    <div id="modal-feedback" class="hidden fixed inset-0 z-50 bg-light-surface flex-col items-center justify-center p-gutter-xl text-center gap-gutter-lg">
+      <div class="w-20 h-20 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-display-lg" id="feedback-icon" aria-hidden="true">check_circle</span>
+      </div>
+      <div class="flex flex-col gap-gutter-sm max-w-xs">
+        <h2 id="feedback-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">الخلصة محجوزة ف CIH</h2>
+        <p id="feedback-body" class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">الخدامة دابا كيشوفو بلي خلصتهم مضمونة.</p>
+        <span id="feedback-ref" class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">REF: CIH-992410</span>
+      </div>
+      <button type="button" id="btn-feedback-done" class="w-full max-w-xs min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg" data-i18n="common.continue">كمّل</span>
+      </button>
+    </div>
+
+    <!-- 4. High-Brightness QR Check-In Modal -->
+    <div id="modal-qr" class="hidden fixed inset-0 z-50 bg-light-surface-container-lowest flex-col items-center justify-center p-gutter-xl text-center gap-gutter-lg">
+      <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg" data-i18n="qr.title">كود الحضور ديال اليوم</h2>
+      <div class="p-gutter-lg rounded-lg border-2 border-light-primary bg-light-surface-container-lowest">
+        <svg viewBox="0 0 120 120" class="w-52 h-52" aria-label="QR Code">
+          <rect width="120" height="120" fill="#FFFFFF"></rect>
+          <rect x="10" y="10" width="32" height="32" fill="#181D1A"></rect><rect x="16" y="16" width="20" height="20" fill="#FFFFFF"></rect><rect x="21" y="21" width="10" height="10" fill="#181D1A"></rect>
+          <rect x="78" y="10" width="32" height="32" fill="#181D1A"></rect><rect x="84" y="16" width="20" height="20" fill="#FFFFFF"></rect><rect x="89" y="21" width="10" height="10" fill="#181D1A"></rect>
+          <rect x="10" y="78" width="32" height="32" fill="#181D1A"></rect><rect x="16" y="84" width="20" height="20" fill="#FFFFFF"></rect><rect x="21" y="89" width="10" height="10" fill="#181D1A"></rect>
+          <rect x="52" y="14" width="14" height="14" fill="#00523A"></rect><rect x="52" y="36" width="14" height="14" fill="#181D1A"></rect>
+          <rect x="14" y="52" width="18" height="14" fill="#181D1A"></rect><rect x="44" y="56" width="28" height="16" fill="#00523A"></rect>
+          <rect x="82" y="52" width="24" height="14" fill="#181D1A"></rect><rect x="52" y="80" width="18" height="26" fill="#181D1A"></rect>
+          <rect x="78" y="80" width="28" height="26" fill="#006399"></rect>
+        </svg>
+      </div>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MOWQF-DAY-2026-1210-A9</span>
+      <button type="button" class="close-modal-btn w-full max-w-xs min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg" data-i18n="common.close">إغلاق</span>
+      </button>
+    </div>
+
+    <!-- 5. Dispute Sheet -->
+    <div id="modal-dispute" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 items-end justify-center">
+      <div class="w-full max-w-md rounded-t-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-error" data-design-text-token="headline-md" data-i18n="dispute.title">بلّغ على مشكل</h2>
+          <button type="button" class="close-modal-btn w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-sm font-label text-label-sm" data-design-text-token="label-sm" data-i18n="dispute.hold_note">غير نهار هاد الخدام بوحدو اللي كيتوقف ف CIH، الباقي كيتخلصو فالوقت.</div>
+        <select id="dispute-worker" class="rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md p-gutter-sm"></select>
+        <select id="dispute-line" class="rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md p-gutter-sm">
+          <option value="unfinished">الخدمة ما كملاتش حسب بطاقة العقد</option>
+          <option value="late">تأخير كبير أو خروج قبل الوقت</option>
+        </select>
+        <textarea id="dispute-note" rows="2" class="rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md p-gutter-sm" placeholder="شنو وقع بالضبط..."></textarea>
+        <button type="button" id="btn-submit-dispute" class="w-full min-h-[48px] rounded-md bg-light-error text-light-on-error font-label text-label-lg">
+          <span data-design-text-token="label-lg" data-i18n="dispute.submit">صيفط البلاغ (حجز مؤقت)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 6. Cancellation Calculator Sheet -->
+    <div id="modal-cancel" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 items-end justify-center">
+      <div class="w-full max-w-md rounded-t-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="cancel.title">تفاصيل إلغاء الخدمة</h2>
+          <button type="button" class="close-modal-btn w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-error" data-design-text-token="label-sm" id="cancel-reason">حامد وصل للموقع مع 07:52 (تعويض الحضور 50%)</span>
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <span class="font-body text-body-md" data-design-text-token="body-md" data-i18n="cancel.fee_label">تعويض الخدام (80/20):</span>
+            <span class="font-headline text-title-md text-light-error tabular-nums" data-design-text-token="title-md" id="cancel-fee-val">125 درهم</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md" data-design-text-token="body-md" data-i18n="cancel.refund_label">اللي غادي يرجع ليك:</span>
+            <span class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md" id="cancel-refund-val">125 درهم</span>
+          </div>
+        </div>
+        <button type="button" id="btn-confirm-cancel" class="w-full min-h-[48px] rounded-md bg-light-error text-light-on-error font-label text-label-lg">
+          <span data-design-text-token="label-lg" data-i18n="cancel.confirm">تأكيد الإلغاء والاسترجاع</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 7. CIH API Inspector, Demo Switcher & Help Modals -->
+    <div id="modal-utility" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 items-end justify-center">
+      <div class="w-full max-w-md rounded-t-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="utility-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">CIH API Demo</h2>
+          <button type="button" class="close-modal-btn w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="utility-body" class="flex flex-col gap-gutter-sm"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== STATE & DATA ====================
+    const state = {
+      lang: 'ar', // 'ar' | 'fr'
+      persona: 'salma', // 'salma' | 'atlas'
+      tab: 'home', // 'home' | 'jobs' | 'favorites' | 'payments' | 'account'
+      subview: null, // null | 'post-job' | 'job-detail'
+      jobFilter: 'all',
+      activeJobId: 'job-2',
+      activeJTab: 'crew',
+      pinMode: 'work',
+      kybStep: 1,
+      otpContext: null, // 'fund' | 'release' | 'kyb'
+      selectedFundRoute: 'pro',
+      timerSeconds: 7170,
+      lastCihCall: {
+        service: 'CreateInstantPayment (BaaS 4.3.1)',
+        status: 'Functional on mock',
+        endpoint: 'POST /baas-pro/1.0/payments/instant',
+        payload: { amount: 14400, currency: 'MAD', idempotencyKey: 'uuid-v4-8f92a1' },
+        response: { paymentId: 'CIH-PAY-992410', status: 'PENDING_APPROVAL' }
+      },
+      postForm: {
+        category: 'electrician',
+        wage: 250,
+        recWage: 250,
+        days: 1,
+        workers: 1,
+        backup: 0,
+        transport: false,
+        favFirst: true,
+        autoPick: true,
+        isFarm: false
+      },
+      jobs: [
+        {
+          id: 'job-1',
+          cat: 'electrician',
+          titleAr: 'كهربائي — المعاريف',
+          titleFr: 'Électricien — Maarif',
+          date: '2026-12-10',
+          workersNeeded: 1,
+          workersFilled: 1,
+          days: 1,
+          wage: 250,
+          total: 250,
+          status: 'OPEN',
+          needsAction: true,
+          actionAr: '1 متقدم كيتسنى التأكيد',
+          actionFr: '1 candidat à confirmer',
+          applicants: [
+            { id: 'w1', name: 'يوسف م.', rating: 4.9, jobs: 42, onTime: 98, tier: 'Gold', dist: '1.8 كلم', status: 'applied', fav: false },
+            { id: 'w2', name: 'حميد ك.', rating: 4.7, jobs: 19, onTime: 95, tier: 'Silver', dist: '3.1 كلم', status: 'applied', fav: true }
+          ],
+          ledger: []
+        },
+        {
+          id: 'job-2',
+          cat: 'farm',
+          titleAr: 'خدمة الفلاحة (جني) — برشيد',
+          titleFr: 'Agriculture (Récolte) — Berrechid',
+          date: '2026-12-12',
+          workersNeeded: 12,
+          workersFilled: 12,
+          days: 10,
+          wage: 120,
+          total: 14400,
+          status: 'FUNDED',
+          needsAction: true,
+          actionAr: 'اليوم 2 من 10 · 9/12 وصلو',
+          actionFr: 'Jour 2 sur 10 · 9/12 arrivés',
+          applicants: [
+            { id: 'w3', name: 'رشيد ب.', rating: 4.9, jobs: 64, onTime: 99, tier: 'Gold', dist: '2.0 كلم', status: 'arrived', time: '07:51', fav: true, stars: 5 },
+            { id: 'w4', name: 'عمر س.', rating: 4.8, jobs: 31, onTime: 96, tier: 'Silver', dist: '4.2 كلم', status: 'arrived', time: '07:55', fav: false, stars: 5 },
+            { id: 'w5', name: 'حسن ن.', rating: 4.5, jobs: 8, onTime: 90, tier: 'Bronze', dist: '5.0 كلم', status: 'absent', time: '—', fav: false, stars: 4 }
+          ],
+          ledger: [
+            { labelAr: 'حجز الأسبوع الأول (CIH Pro)', labelFr: 'Blocage Semaine 1 (CIH Pro)', amount: '8,640 MAD', ref: 'CIH-PAY-992410', date: '10 Dec' }
+          ]
+        },
+        {
+          id: 'job-3',
+          cat: 'painter',
+          titleAr: 'صباغ — سيدي معروف',
+          titleFr: 'Peintre — Sidi Maarouf',
+          date: '2026-12-03',
+          workersNeeded: 2,
+          workersFilled: 2,
+          days: 2,
+          wage: 200,
+          total: 800,
+          status: 'PAID',
+          needsAction: false,
+          applicants: [
+            { id: 'w6', name: 'سعيد ل.', rating: 4.9, jobs: 51, onTime: 100, tier: 'Gold', dist: '1.2 كلم', status: 'done', time: '08:00', fav: true, stars: 5 },
+            { id: 'w7', name: 'أمين ر.', rating: 4.6, jobs: 22, onTime: 94, tier: 'Silver', dist: '2.9 كلم', status: 'done', time: '08:04', fav: false, stars: 5 }
+          ],
+          ledger: [
+            { labelAr: 'أداء كامل للطاقم', labelFr: 'Paiement équipe versé', amount: '800 MAD', ref: 'CIH-W2W-774102', date: '04 Dec' }
+          ]
+        }
+      ],
+      favorites: [
+        { id: 'w3', name: 'رشيد ب.', jobAr: 'فلاحة وبناء', jobFr: 'Agriculture & Maçonnerie', rating: 4.9, lastDate: '04 Dec', tier: 'Gold' },
+        { id: 'w6', name: 'سعيد ل.', jobAr: 'صباغ محترف', jobFr: 'Peintre qualifié', rating: 4.9, lastDate: '03 Dec', tier: 'Gold' },
+        { id: 'w2', name: 'حميد ك.', jobAr: 'كهربائي', jobFr: 'Électricien', rating: 4.7, lastDate: '28 Nov', tier: 'Silver' }
+      ]
+    };
+
+    const SERVICES = [
+      { id: 'electrician', icon: 'bolt', ar: 'كهربائي', fr: 'Électricien', wage: 250 },
+      { id: 'plumber', icon: 'plumbing', ar: 'بلومبي', fr: 'Plombier', wage: 250 },
+      { id: 'painter', icon: 'format_paint', ar: 'صباغ', fr: 'Peintre', wage: 200 },
+      { id: 'mason', icon: 'construction', ar: 'بنّاي', fr: 'Maçon', wage: 200 },
+      { id: 'tiler', icon: 'grid_on', ar: 'زلّايجي', fr: 'Carreleur', wage: 220 },
+      { id: 'carpenter', icon: 'carpenter', ar: 'نجّار', fr: 'Menuisier', wage: 230 },
+      { id: 'carrier', icon: 'local_shipping', ar: 'حمّال', fr: 'Manutention', wage: 150 },
+      { id: 'cleaning', icon: 'cleaning_services', ar: 'تنقية', fr: 'Ménage', wage: 150 },
+      { id: 'garden', icon: 'yard', ar: 'جردة', fr: 'Jardinage', wage: 150 },
+      { id: 'farm', icon: 'agriculture', ar: 'الفلاحة', fr: 'Agriculture', wage: 120, isFarm: true },
+      { id: 'moving', icon: 'inventory_2', ar: 'رحيل', fr: 'Déménagement', wage: 180 },
+      { id: 'labour', icon: 'engineering', ar: 'خدام عادي', fr: 'Manœuvre', wage: 150 }
+    ];
+
+    const I18N = {
+      ar: {
+        'brand.name': 'موقف',
+        'header.switch_hint': 'بدّل الحساب',
+        'home.launch_title': 'عرض الإطلاق: 0 درهم رسوم موقف',
+        'home.launch_sub': 'الخدام كياخد الخلصة كاملة 100%',
+        'home.new_job_cta': '+ خدمة جديدة',
+        'home.needs_action': 'خاصك تدخل دابا',
+        'home.rehire_title': 'عاود خدم معاهم بسرعة',
+        'home.rehire_time': 'أقل من 30 ثانية',
+        'home.services_title': 'اختار نوع الخدمة',
+        'jobs.title': 'خدماتي',
+        'jobs.filter_all': 'الكل',
+        'jobs.filter_action': 'خاصك تدخل',
+        'jobs.filter_active': 'خدامين / جايين',
+        'jobs.filter_past': 'تسالا',
+        'nav.home': 'الرئيسية',
+        'nav.jobs': 'خدماتي',
+        'nav.favorites': 'المفضلين',
+        'nav.payments': 'الخلصات',
+        'nav.account': 'حسابي',
+        'common.back': 'رجوع',
+        'common.mad': 'درهم',
+        'common.worker_full': 'الخدام كياخد الخلصة كاملة 100%',
+        'common.continue': 'كمّل',
+        'common.close': 'إغلاق',
+        'post.title': 'خدمة جديدة',
+        'post.desc_label': 'وصف الخدمة',
+        'post.voice_btn': 'سجّل بالصوت',
+        'post.ai_btn': 'حسّن الطلب بالذكاء الاصطناعي',
+        'post.ai_missing_title': 'نقط ناقصين — زيدهم بضغطة وحدة:',
+        'post.done_means_label': 'كيفاش نعرفو الخدمة كملات (شرط الأداء):',
+        'post.contract_card': 'بطاقة العقد (غادي يشوفها الخدام بالدارجة):',
+        'post.map_title': 'البلاصة ونقطة التجمع',
+        'post.pin_work': 'مكان الخدمة',
+        'post.pin_pickup': 'نقطة التجمع',
+        'post.schedule_title': 'الوقت وعدد الخدامة',
+        'post.date_label': 'التاريخ',
+        'post.hours_label': 'الساعات',
+        'post.days_label': 'عدد الأيام',
+        'post.workers_label': 'عدد الخدامة',
+        'post.bulk_notice': 'خدمة جماعية (10+): تحلّو خيارات الفريق والنقل لتحت · مهلة 48 ساعة',
+        'post.long_notice': 'أكثر من 6 أيام: كتحجز غير الأسبوع الأول دابا، والباقي قبل كل أسبوع',
+        'post.addons_title': 'خيارات إضافية للطاقم',
+        'post.backup_title': 'خدامة احتياط (25 درهم/واحد)',
+        'post.backup_sub': 'كيعوّضو أي غياب فدقائق (20 للخدام + 5 لموقف)',
+        'post.fav_first': 'أولوية للمفضلين ديالي (ساعتين قبل)',
+        'post.fav_first_sub': 'المفضلين كيوصلهم العرض الأول',
+        'post.transport_title': 'النقل المرخّص (20 درهم/خدام)',
+        'post.transport_sub': 'طوموبيلات مرخّصة، ماشي بيكاب',
+        'post.autopick_title': 'اختيار أحسن طاقم أوتوماتيكياً',
+        'post.autopick_sub': 'حسب التقييم والانضباط (20% للجداد)',
+        'post.wage_title': 'الأجرة اليومية لكل خدام',
+        'post.wage_hint': 'الخدامة كيقبلو أسرع ملي كتكون الأجرة فوق المعدل',
+        'post.addons_row': 'الإضافات (احتياط / نقل)',
+        'post.mowqf_fee': 'رسوم موقف',
+        'post.launch_zero': 'عرض الإطلاق: 0 درهم',
+        'post.total_lock': 'المجموع للحجز ف CIH',
+        'post.publish_btn': 'نشر الخدمة دابا',
+        'detail.tab_crew': 'الطاقم',
+        'detail.tab_escrow': 'الحجز (CIH)',
+        'detail.tab_day': 'اليوم والأداء',
+        'detail.autopick_btn': 'اختيار أحسن طاقم',
+        'detail.privacy_note': 'رقم تيليفون الخدام محمي وما كيبانش قبل التأكيد',
+        'detail.lock_cta': 'أكّد واحجز الخلصة ف CIH',
+        'detail.ledger_title': 'سجل الحجز (Escrow Ledger)',
+        'detail.cancel_job': 'إلغاء الخدمة وحساب الاسترجاع',
+        'detail.qr_hint': 'ورّي الكود للخدامة باش يسجّلو الحضور',
+        'detail.qr_btn': 'كود الحضور',
+        'detail.release_in': 'الخلصة غادي تخرج بوحدها من بعد:',
+        'detail.pay_now': 'خلّص دابا',
+        'detail.report_btn': 'بلّغ على مشكل',
+        'detail.all_done_btn': 'الخدمة سالات للجميع',
+        'detail.rate_title': 'قيّم الطاقم وزيد للمفضلين',
+        'detail.rate_all_5': '5 نجوم للكل',
+        'fav.title': 'المفضلين ديالي',
+        'fav.sub': 'نقاط الولاء ×2 ملي تعاود تخدمهم',
+        'pay.title': 'الخلصات وكشف الأجور',
+        'pay.export_btn': 'CSV / PDF',
+        'pay.month_paid': 'المدفوع للخدامة هاد الشهر',
+        'pay.month_fees': 'رسوم موقف (عرض الإطلاق)',
+        'pay.receipts_title': 'وصولات الأداء (مراجع CIH)',
+        'acc.stay_on_mowqf': 'البقاء ف موقف كيضمن ليك الحجز ف CIH، دعم النزاعات، وكشف الأجور الرسمي.',
+        'acc.biz_title': 'حساب الشركة (CIH Pro BaaS)',
+        'acc.biz_sub': 'لمبالغ فوق 5,000 درهم وموافقة الفريق',
+        'acc.team_title': 'فريق العمل والصلاحيات',
+        'acc.role_owner': 'كيوافق فوق 10,000 درهم',
+        'acc.role_site': 'QR الحضور والإنهاء',
+        'fund.title': 'ملخص حجز الخلصة ف CIH',
+        'fund.to_lock': 'المبلغ المحجوز:',
+        'fund.choose_route': 'اختار طريقة الأداء:',
+        'fund.route_wallet': 'محفظة CIH للأفراد',
+        'fund.route_pro': 'حساب CIH Pro (تحويل فوري)',
+        'fund.route_pro_sub': 'موافقة المسؤول فوق 10,000 درهم · BaaS',
+        'fund.route_link': 'رابط الأداء CIH (بطاقة بنكية)',
+        'fund.route_link_sub': 'بلا حساب CIH · Payment Link',
+        'otp.hint': 'كود التجربة: 123456',
+        'otp.confirm': 'تأكيد العملية',
+        'qr.title': 'كود الحضور ديال اليوم',
+        'dispute.title': 'بلّغ على مشكل',
+        'dispute.hold_note': 'غير نهار هاد الخدام بوحدو اللي كيتوقف ف CIH، الباقي كيتخلصو فالوقت.',
+        'dispute.submit': 'صيفط البلاغ (حجز مؤقت)',
+        'cancel.title': 'تفاصيل إلغاء الخدمة',
+        'cancel.fee_label': 'تعويض الخدام (80/20):',
+        'cancel.refund_label': 'اللي غادي يرجع ليك:',
+        'cancel.confirm': 'تأكيد الإلغاء والاسترجاع'
+      },
+      fr: {
+        'brand.name': 'Mowqf',
+        'header.switch_hint': 'Changer compte',
+        'home.launch_title': 'Offre de lancement : 0 MAD de frais',
+        'home.launch_sub': 'L\'ouvrier reçoit 100 % du salaire',
+        'home.new_job_cta': '+ Nouvelle mission',
+        'home.needs_action': 'Action requise',
+        'home.rehire_title': 'Réembaucher rapidement',
+        'home.rehire_time': 'Moins de 30 s',
+        'home.services_title': 'Choisir un service',
+        'jobs.title': 'Mes missions',
+        'jobs.filter_all': 'Tout',
+        'jobs.filter_action': 'Action requise',
+        'jobs.filter_active': 'En cours',
+        'jobs.filter_past': 'Terminées',
+        'nav.home': 'Accueil',
+        'nav.jobs': 'Missions',
+        'nav.favorites': 'Favoris',
+        'nav.payments': 'Paiements',
+        'nav.account': 'Compte',
+        'common.back': 'Retour',
+        'common.mad': 'MAD',
+        'common.worker_full': 'L\'ouvrier reçoit 100 % du salaire',
+        'common.continue': 'Continuer',
+        'common.close': 'Fermer',
+        'post.title': 'Nouvelle mission',
+        'post.desc_label': 'Description de la mission',
+        'post.voice_btn': 'Note vocale',
+        'post.ai_btn': 'Améliorer avec l\'IA',
+        'post.ai_missing_title': 'Détails manquants — ajouter en 1 clic :',
+        'post.done_means_label': 'Critère de validation (fin de mission) :',
+        'post.contract_card': 'Carte contrat (traduite en Darija pour l\'ouvrier) :',
+        'post.map_title': 'Lieu de travail et point de ramassage',
+        'post.pin_work': 'Lieu de travail',
+        'post.pin_pickup': 'Point de ramassage',
+        'post.schedule_title': 'Horaires et effectif',
+        'post.date_label': 'Date',
+        'post.hours_label': 'Horaires',
+        'post.days_label': 'Nombre de jours',
+        'post.workers_label': 'Ouvriers requis',
+        'post.bulk_notice': 'Mission groupe (10+) : options d\'équipe activées · Délai 48h',
+        'post.long_notice': 'Plus de 6 jours : seule la semaine 1 est bloquée maintenant',
+        'post.addons_title': 'Options d\'équipe',
+        'post.backup_title': 'Ouvriers de secours (25 MAD/pers.)',
+        'post.backup_sub': 'Remplace un absent en minutes (20 ouvrier + 5 Mowqf)',
+        'post.fav_first': 'Inviter mes favoris en priorité (2h avant)',
+        'post.fav_first_sub': 'Accès privé avant publication publique',
+        'post.transport_title': 'Transport agréé (20 MAD/ouvrier)',
+        'post.transport_sub': 'Véhicules agréés, jamais de pick-up',
+        'post.autopick_title': 'Sélection auto de la meilleure équipe',
+        'post.autopick_sub': 'Score fiabilité & note (20% nouveaux ouvriers)',
+        'post.wage_title': 'Salaire journalier par ouvrier',
+        'post.wage_hint': 'Les ouvriers acceptent plus vite au-dessus du tarif conseillé',
+        'post.addons_row': 'Options (secours / transport)',
+        'post.mowqf_fee': 'Frais Mowqf',
+        'post.launch_zero': 'Offre lancement : 0 MAD',
+        'post.total_lock': 'Total à bloquer chez CIH',
+        'post.publish_btn': 'Publier la mission',
+        'detail.tab_crew': 'Équipe',
+        'detail.tab_escrow': 'Séquestre CIH',
+        'detail.tab_day': 'Suivi & Paie',
+        'detail.autopick_btn': 'Auto-sélectionner',
+        'detail.privacy_note': 'Numéro masqué jusqu\'à confirmation',
+        'detail.lock_cta': 'Confirmer et bloquer chez CIH',
+        'detail.ledger_title': 'Journal du séquestre (Escrow)',
+        'detail.cancel_job': 'Annuler et calculer le remboursement',
+        'detail.qr_hint': 'Affichez ce QR pour le pointage sur site',
+        'detail.qr_btn': 'QR Pointage',
+        'detail.release_in': 'Salaires versés automatiquement dans :',
+        'detail.pay_now': 'Payer maintenant',
+        'detail.report_btn': 'Signaler un problème',
+        'detail.all_done_btn': 'Mission terminée pour tous',
+        'detail.rate_title': 'Noter l\'équipe et ajouter aux favoris',
+        'detail.rate_all_5': '5 étoiles à tous',
+        'fav.title': 'Mes favoris',
+        'fav.sub': 'Points fidélité ×2 en réembauchant',
+        'pay.title': 'Paiements et paie',
+        'pay.export_btn': 'CSV / PDF',
+        'pay.month_paid': 'Versé aux ouvriers ce mois',
+        'pay.month_fees': 'Frais Mowqf (lancement)',
+        'pay.receipts_title': 'Reçus officiels (Réf. CIH)',
+        'acc.stay_on_mowqf': 'Rester sur Mowqf garantit le séquestre CIH, les litiges et les fiches de paie.',
+        'acc.biz_title': 'Compte Pro (CIH BaaS)',
+        'acc.biz_sub': 'Au-delà de 5 000 MAD + validation équipe',
+        'acc.team_title': 'Équipe et approbations',
+        'acc.role_owner': 'Approuve > 10 000 MAD',
+        'acc.role_site': 'QR Pointage et fin de journée',
+        'fund.title': 'Résumé du blocage CIH',
+        'fund.to_lock': 'Montant à bloquer :',
+        'fund.choose_route': 'Choisir le mode de paiement :',
+        'fund.route_wallet': 'Portefeuille CIH (Particulier)',
+        'fund.route_pro': 'Compte CIH Pro (Virement instantané)',
+        'fund.route_pro_sub': 'Approbation gérant > 10 000 MAD · BaaS',
+        'fund.route_link': 'Lien de paiement CIH (Carte)',
+        'fund.route_link_sub': 'Sans compte CIH · Payment Link',
+        'otp.hint': 'Code démo : 123456',
+        'otp.confirm': 'Confirmer avec OTP',
+        'qr.title': 'QR Code de pointage du jour',
+        'dispute.title': 'Signaler un problème',
+        'dispute.hold_note': 'Seule la journée de cet ouvrier est bloquée ; les autres sont payés à temps.',
+        'dispute.submit': 'Envoyer le signalement',
+        'cancel.title': 'Détails d\'annulation',
+        'cancel.fee_label': 'Indemnité ouvrier (80/20) :',
+        'cancel.refund_label': 'Remboursement :',
+        'cancel.confirm': 'Confirmer l\'annulation'
+      }
+    };
+
+    const STATUS_MAP = {
+      OPEN: { ar: 'مفتوحة', fr: 'Ouverte', icon: 'campaign', cls: 'bg-light-secondary-container text-light-on-secondary-container' },
+      FUNDED: { ar: 'محجوزة ف CIH', fr: 'Bloquée CIH', icon: 'lock', cls: 'bg-light-primary text-light-on-primary' },
+      IN_PROGRESS: { ar: 'خدامين دابا', fr: 'En cours', icon: 'engineering', cls: 'bg-light-primary-container text-light-on-primary-container' },
+      DONE: { ar: 'سالات (انتظار 2س)', fr: 'Terminée (2h)', icon: 'timer', cls: 'bg-light-surface-variant text-light-primary' },
+      PAID: { ar: 'مخلّصة', fr: 'Payée', icon: 'check_circle', cls: 'bg-light-surface-container text-light-primary border border-light-primary' },
+      DISPUTE: { ar: 'نزاع مفتوح', fr: 'Litige', icon: 'warning', cls: 'bg-light-error-container text-light-on-error-container' },
+      CANCELLED: { ar: 'ملغاة', fr: 'Annulée', icon: 'cancel', cls: 'bg-light-surface-container text-light-on-surface-variant' }
+    };
+
+    // ==================== HELPERS ====================
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || key;
+    }
+
+    function showEl(el, displayType = 'flex') {
+      el.classList.remove('hidden');
+      if (displayType === 'flex') el.classList.add('flex');
+    }
+
+    function hideEl(el) {
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function applyTranslations() {
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = isAr ? 'ar' : 'fr';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle-label').textContent = isAr ? 'FR' : 'الدارجة';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+
+      updatePersonaHeader();
+      renderHome();
+      renderMyJobs();
+      updatePostSummary();
+      renderJobDetail();
+      renderFavorites();
+      renderPayments();
+      renderKYB();
+    }
+
+    function updatePersonaHeader() {
+      const isAtlas = state.persona === 'atlas';
+      document.getElementById('header-persona-badge').textContent = isAtlas
+        ? (state.lang === 'ar' ? 'فيرمة أطلس' : 'Ferme Atlas')
+        : (state.lang === 'ar' ? 'سلمى' : 'Salma');
+      document.getElementById('acc-name').textContent = isAtlas
+        ? (state.lang === 'ar' ? 'شركة فيرمة أطلس (Pro)' : 'Ferme Atlas SARL (Pro)')
+        : (state.lang === 'ar' ? 'سلمى بنعلي' : 'Salma Benali');
+      document.getElementById('acc-avatar').textContent = isAtlas ? 'ف' : 'س';
+      document.getElementById('acc-tier').textContent = isAtlas
+        ? (state.lang === 'ar' ? 'ذهبي' : 'Or')
+        : (state.lang === 'ar' ? 'فضي' : 'Argent');
+      document.getElementById('pay-account-type').textContent = isAtlas
+        ? (state.lang === 'ar' ? 'حساب CIH Pro للشركات (BaaS)' : 'Compte CIH Pro Entreprise (BaaS)')
+        : (state.lang === 'ar' ? 'محفظة CIH للأفراد (المستوى 2)' : 'Portefeuille CIH (Niveau 2)');
+      document.getElementById('pay-balance-val').textContent = isAtlas ? '84,200.00 MAD' : '4,850.00 MAD';
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigate(tab, subview = null) {
+      state.tab = tab;
+      state.subview = subview;
+
+      const sections = ['view-home', 'view-jobs', 'view-post-job', 'view-job-detail', 'view-favorites', 'view-payments', 'view-account'];
+      sections.forEach(id => hideEl(document.getElementById(id)));
+
+      if (subview === 'post-job') {
+        showEl(document.getElementById('view-post-job'), 'flex');
+      } else if (subview === 'job-detail') {
+        showEl(document.getElementById('view-job-detail'), 'flex');
+        renderJobDetail();
+      } else {
+        showEl(document.getElementById(`view-${tab}`), 'flex');
+      }
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tab && !subview;
+        btn.classList.toggle('text-light-primary', active);
+        btn.classList.toggle('border-light-primary', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== RENDER HOME ====================
+    function renderHome() {
+      const isAr = state.lang === 'ar';
+
+      // Needs Action
+      const actionJobs = state.jobs.filter(j => j.needsAction);
+      document.getElementById('needs-action-count').textContent = actionJobs.length;
+      const actionList = document.getElementById('needs-action-list');
+      actionList.innerHTML = '';
+      actionJobs.forEach(j => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm text-start hover:bg-light-surface-container-low';
+        btn.innerHTML = `
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${isAr ? j.titleAr : j.titleFr}</span>
+            <span class="font-label text-label-sm text-light-error" data-design-text-token="label-sm">${isAr ? j.actionAr : j.actionFr}</span>
+          </div>
+          <span class="material-symbols-outlined text-light-primary" aria-hidden="true">${isAr ? 'chevron_left' : 'chevron_right'}</span>
+        `;
+        btn.onclick = () => { state.activeJobId = j.id; navigate('jobs', 'job-detail'); };
+        actionList.appendChild(btn);
+      });
+
+      // Rehire Shortcuts
+      const rehireList = document.getElementById('rehire-list');
+      rehireList.innerHTML = '';
+      state.jobs.slice(0, 2).forEach(j => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm text-start hover:bg-light-surface-container-low';
+        card.innerHTML = `
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">replay</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${isAr ? j.titleAr : j.titleFr}</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">${j.workersNeeded} · ${j.wage} MAD</span>
+            </div>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm">${isAr ? 'عاود' : 'Relancer'}</span>
+        `;
+        card.onclick = () => openPostJobWith(j.cat, j.workersNeeded, j.wage);
+        rehireList.appendChild(card);
+      });
+
+      // 12-Service Grid
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = '';
+      SERVICES.forEach(s => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.setAttribute('data-component-id', 'card-interactive');
+        tile.setAttribute('data-component-type', 'card');
+        tile.setAttribute('data-component-variant', 'interactive');
+        tile.className = 'h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-light-surface-container-low transition-colors';
+        tile.innerHTML = `
+          <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">${s.icon}</span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">${isAr ? s.ar : s.fr}</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${s.wage} MAD</span>
+        `;
+        tile.onclick = () => openPostJobWith(s.id, 1, s.wage);
+        grid.appendChild(tile);
+      });
+    }
+
+    // ==================== RENDER MY JOBS ====================
+    function renderMyJobs() {
+      const isAr = state.lang === 'ar';
+      const list = document.getElementById('my-jobs-list');
+      list.innerHTML = '';
+
+      const filtered = state.jobs.filter(j => {
+        if (state.jobFilter === 'action') return j.needsAction;
+        if (state.jobFilter === 'active') return ['OPEN', 'FUNDED', 'IN_PROGRESS', 'DONE'].includes(j.status);
+        if (state.jobFilter === 'past') return ['PAID', 'CANCELLED'].includes(j.status);
+        return true;
+      });
+
+      filtered.forEach(j => {
+        const st = STATUS_MAP[j.status] || STATUS_MAP.OPEN;
+        const card = document.createElement('article');
+        card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm cursor-pointer hover:bg-light-surface-container-low';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">${isAr ? j.titleAr : j.titleFr}</h3>
+            <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full font-label text-label-sm ${st.cls}">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">${st.icon}</span>
+              <span data-design-text-token="label-sm">${isAr ? st.ar : st.fr}</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">${j.date} · ${j.workersFilled}/${j.workersNeeded} ${isAr ? 'خدامة' : 'ouvriers'}</span>
+            <span class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">${j.total.toLocaleString()} MAD</span>
+          </div>
+        `;
+        card.onclick = () => { state.activeJobId = j.id; navigate('jobs', 'job-detail'); };
+        list.appendChild(card);
+      });
+    }
+
+    // ==================== POST A JOB ====================
+    function openPostJobWith(catId, workers = 1, customWage = null) {
+      const svc = SERVICES.find(s => s.id === catId) || SERVICES[0];
+      state.postForm.category = svc.id;
+      state.postForm.recWage = svc.wage;
+      state.postForm.wage = customWage || svc.wage;
+      state.postForm.workers = workers;
+      state.postForm.isFarm = !!svc.isFarm;
+
+      document.getElementById('post-wage-input').value = state.postForm.wage;
+      document.getElementById('post-workers-val').textContent = workers;
+      document.getElementById('post-cat-badge').textContent = state.lang === 'ar' ? svc.ar : svc.fr;
+      document.getElementById('post-rec-wage').textContent = (state.lang === 'ar' ? 'المقترح: ' : 'Conseillé : ') + svc.wage + ' MAD';
+
+      hideEl(document.getElementById('ai-output-box'));
+      updatePostSummary();
+      navigate('home', 'post-job');
+    }
+
+    function updatePostSummary() {
+      const f = state.postForm;
+      const isAr = state.lang === 'ar';
+      const isBulk = f.workers >= 10;
+
+      // Bulk toggle
+      const bulkBanner = document.getElementById('bulk-mode-banner');
+      const bulkAddons = document.getElementById('bulk-addons-group');
+      if (isBulk) {
+        showEl(bulkBanner, 'flex');
+        showEl(bulkAddons, 'flex');
+      } else {
+        hideEl(bulkBanner);
+        hideEl(bulkAddons);
+      }
+
+      // Multi-day > 6
+      const longBanner = document.getElementById('long-job-banner');
+      if (f.days > 6) showEl(longBanner, 'flex'); else hideEl(longBanner);
+
+      // Legal floor check (SMAG 97.44 MAD/day for farm, SMIG 17.92 * 8 = 143.36 MAD/day otherwise)
+      const hours = parseInt(document.getElementById('post-hours').value || '8', 10);
+      const minFloor = f.isFarm ? 97.44 : (17.92 * hours);
+      const belowFloor = f.wage < minFloor;
+      const floorWarn = document.getElementById('wage-floor-warning');
+      const pubBtn = document.getElementById('btn-publish-job');
+
+      if (belowFloor) {
+        showEl(floorWarn, 'flex');
+        document.getElementById('wage-floor-title').textContent = isAr
+          ? `أقل من الحد القانوني (${minFloor.toFixed(2)} درهم)`
+          : `Sous le minimum légal (${minFloor.toFixed(2)} MAD)`;
+        pubBtn.disabled = true;
+      } else {
+        hideEl(floorWarn);
+        pubBtn.disabled = false;
+      }
+
+      // Totals
+      const wagesTotal = f.workers * f.days * f.wage;
+      const backupCost = f.backup * 25;
+      const transportCost = (isBulk && f.transport) ? (f.workers * f.days * 20) : 0;
+      const addonsTotal = backupCost + transportCost;
+      const normalFee = isBulk
+        ? (f.workers * f.days * (f.workers > 50 ? 2 : f.workers > 10 ? 2.5 : 3))
+        : Math.max(10, Math.round(wagesTotal * 0.08));
+
+      document.getElementById('summary-wages-label').textContent = isAr
+        ? `الأجور (${f.workers} × ${f.days} × ${f.wage})`
+        : `Salaires (${f.workers} × ${f.days} × ${f.wage})`;
+      document.getElementById('summary-wages-val').textContent = `${wagesTotal.toLocaleString()} MAD`;
+
+      const addonsRow = document.getElementById('summary-addons-row');
+      if (addonsTotal > 0) {
+        showEl(addonsRow, 'flex');
+        document.getElementById('summary-addons-val').textContent = `${addonsTotal.toLocaleString()} MAD`;
+      } else {
+        hideEl(addonsRow);
+      }
+
+      document.getElementById('summary-normal-fee').textContent = `${normalFee.toLocaleString()} MAD`;
+      document.getElementById('summary-total-val').textContent = `${(wagesTotal + addonsTotal).toLocaleString()} MAD`;
+    }
+
+    // ==================== JOB DETAIL WORKSPACE ====================
+    function renderJobDetail() {
+      const job = state.jobs.find(j => j.id === state.activeJobId) || state.jobs[0];
+      const isAr = state.lang === 'ar';
+      const st = STATUS_MAP[job.status] || STATUS_MAP.OPEN;
+
+      document.getElementById('detail-title').textContent = isAr ? job.titleAr : job.titleFr;
+      document.getElementById('detail-total').textContent = `${job.total.toLocaleString()} MAD`;
+      document.getElementById('detail-meta').textContent = isAr
+        ? `${job.workersNeeded} خدام · ${job.days} أيام · ${job.wage} درهم/نهار`
+        : `${job.workersNeeded} ouvriers · ${job.days} jours · ${job.wage} MAD/jour`;
+
+      const chip = document.getElementById('detail-status-chip');
+      chip.className = `inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full font-label text-label-sm ${st.cls}`;
+      chip.innerHTML = `<span class="material-symbols-outlined text-body-md" aria-hidden="true">${st.icon}</span><span data-design-text-token="label-sm">${isAr ? st.ar : st.fr}</span>`;
+
+      // Crew tab
+      const confirmedCount = job.applicants.filter(a => a.status !== 'applied').length;
+      document.getElementById('crew-counter').textContent = isAr
+        ? `${job.applicants.length} تقدّمو · ${confirmedCount} مأكدين / ${job.workersNeeded} مطلوبين`
+        : `${job.applicants.length} candidats · ${confirmedCount} confirmés / ${job.workersNeeded} requis`;
+
+      const autoPickBtn = document.getElementById('btn-auto-pick');
+      if (job.workersNeeded >= 10) showEl(autoPickBtn, 'inline-flex'); else hideEl(autoPickBtn);
+
+      const appList = document.getElementById('applicants-list');
+      appList.innerHTML = '';
+      job.applicants.forEach(a => {
+        const isConfirmed = a.status !== 'applied';
+        const card = document.createElement('div');
+        card.className = 'rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm';
+        card.innerHTML = `
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${a.name}</span>
+              <span class="px-gutter-xs py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm">${a.tier}</span>
+              ${a.fav ? '<span class="material-symbols-outlined text-body-md text-light-error" aria-hidden="true">favorite</span>' : ''}
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">★ ${a.rating} · ${a.jobs} ${isAr ? 'خدمة' : 'missions'} · ${a.onTime}% · ${a.dist}</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            ${isConfirmed
+              ? `<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">${isAr ? 'مأكد' : 'Confirmé'}</span>`
+              : `<button type="button" data-confirm="${a.id}" class="confirm-app-btn px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">${isAr ? 'تأكيد' : 'Confirmer'}</button>`
+            }
+          </div>
+        `;
+        appList.appendChild(card);
+      });
+
+      document.querySelectorAll('.confirm-app-btn').forEach(btn => {
+        btn.onclick = () => {
+          const app = job.applicants.find(x => x.id === btn.getAttribute('data-confirm'));
+          if (app) { app.status = 'confirmed'; renderJobDetail(); }
+        };
+      });
+
+      // Escrow Ledger
+      const ledgerList = document.getElementById('escrow-ledger-list');
+      ledgerList.innerHTML = '';
+      if (job.ledger.length === 0) {
+        ledgerList.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant py-gutter-sm">${isAr ? 'مازال ما تحجزاتش الخلصة ف CIH.' : 'Pas encore de fonds bloqués chez CIH.'}</p>`;
+      } else {
+        job.ledger.forEach(l => {
+          ledgerList.innerHTML += `
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface">${isAr ? l.labelAr : l.labelFr}</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">${l.date} · ${l.ref}</span>
+              </div>
+              <span class="font-headline text-title-md text-light-primary tabular-nums">${l.amount}</span>
+            </div>
+          `;
+        });
+      }
+
+      // Live Day Tab
+      const arrived = job.applicants.filter(a => a.status === 'arrived' || a.status === 'done').length;
+      document.getElementById('day-arrived-counter').textContent = isAr
+        ? `${arrived} / ${job.applicants.length} وصلو`
+        : `${arrived} / ${job.applicants.length} arrivés`;
+
+      const dayList = document.getElementById('day-workers-list');
+      dayList.innerHTML = '';
+      job.applicants.forEach(a => {
+        const isArrived = a.status === 'arrived' || a.status === 'done';
+        const isAbsent = a.status === 'absent';
+        dayList.innerHTML += `
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface">${a.name}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">${isArrived ? (isAr ? 'وصل ' : 'Arrivé ') + (a.time || '08:00') : (isAbsent ? (isAr ? 'غائب (+60د)' : 'Absent (+60m)') : (isAr ? 'في الطريق' : 'En route'))}</span>
+            </div>
+            ${isAbsent
+              ? `<button type="button" data-backup="${a.id}" class="call-backup-btn px-gutter-sm py-gutter-xs rounded-md bg-light-error-container text-light-on-error-container font-label text-label-sm">${isAr ? 'عيّط للبديل' : 'Appeler secours'}</button>`
+              : `<span class="px-gutter-sm py-gutter-xs rounded-full ${isArrived ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-container text-light-on-surface-variant'} font-label text-label-sm">${isArrived ? (isAr ? 'حاضر' : 'Présent') : (isAr ? 'كيتسنى' : 'Attendu')}</span>`
+            }
+          </div>
+        `;
+      });
+
+      document.querySelectorAll('.call-backup-btn').forEach(btn => {
+        btn.onclick = () => {
+          const w = job.applicants.find(x => x.id === btn.getAttribute('data-backup'));
+          if (w) { w.name = isAr ? 'مصطفى د. (بديل)' : 'Mustapha D. (Secours)'; w.status = 'arrived'; w.time = '08:42'; renderJobDetail(); }
+        };
+      });
+
+      const countdownBox = document.getElementById('release-countdown-box');
+      const doneBtn = document.getElementById('btn-all-done');
+      const ratingBox = document.getElementById('post-job-rating-box');
+
+      if (job.status === 'DONE') {
+        showEl(countdownBox, 'flex');
+        hideEl(doneBtn);
+        hideEl(ratingBox);
+      } else if (job.status === 'PAID') {
+        hideEl(countdownBox);
+        hideEl(doneBtn);
+        showEl(ratingBox, 'flex');
+        renderRatingWorkers(job);
+      } else {
+        hideEl(countdownBox);
+        showEl(doneBtn, 'flex');
+        hideEl(ratingBox);
+      }
+    }
+
+    function renderRatingWorkers(job) {
+      const isAr = state.lang === 'ar';
+      const box = document.getElementById('rating-workers-list');
+      box.innerHTML = '';
+      job.applicants.forEach(a => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between py-gutter-xs border-b border-light-outline-variant last:border-b-0';
+        row.innerHTML = `
+          <span class="font-label text-label-lg text-light-on-surface">${a.name}</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">${'★'.repeat(a.stars || 5)}</span>
+            <button type="button" data-fav="${a.id}" class="toggle-fav-btn w-9 h-9 rounded-full flex items-center justify-center ${a.fav ? 'bg-light-error-container text-light-error' : 'bg-light-surface-container text-light-on-surface-variant'}">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+      document.querySelectorAll('.toggle-fav-btn').forEach(btn => {
+        btn.onclick = () => {
+          const a = job.applicants.find(x => x.id === btn.getAttribute('data-fav'));
+          if (a) { a.fav = !a.fav; renderRatingWorkers(job); }
+        };
+      });
+    }
+
+    // ==================== FAVORITES, PAYMENTS & KYB ====================
+    function renderFavorites() {
+      const isAr = state.lang === 'ar';
+      const list = document.getElementById('favorites-list');
+      list.innerHTML = '';
+      state.favorites.forEach(f => {
+        list.innerHTML += `
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface">${f.name}</span>
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm">${f.tier}</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant">${isAr ? f.jobAr : f.jobFr} · ★ ${f.rating} · ${f.lastDate}</span>
+            </div>
+            <button type="button" onclick="openPostJobWith('electrician', 1)" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">${isAr ? 'دعوة' : 'Inviter'}</button>
+          </div>
+        `;
+      });
+    }
+
+    function renderPayments() {
+      const isAr = state.lang === 'ar';
+      const list = document.getElementById('payments-receipts-list');
+      list.innerHTML = '';
+      state.jobs.forEach(j => {
+        list.innerHTML += `
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface">${isAr ? j.titleAr : j.titleFr}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">${j.date} · CIH-REF-${j.id.toUpperCase()}</span>
+            </div>
+            <span class="font-headline text-title-md text-light-primary tabular-nums">${j.total.toLocaleString()}.00 MAD</span>
+          </div>
+        `;
+      });
+    }
+
+    function renderKYB() {
+      const isAr = state.lang === 'ar';
+      const step = state.kybStep;
+      document.getElementById('kyb-step-badge').textContent = `${step} / 5`;
+
+      const bars = document.getElementById('kyb-progress-bars').children;
+      for (let i = 0; i < 5; i++) {
+        bars[i].className = `h-1.5 rounded-full ${i < step ? 'bg-light-primary' : 'bg-light-surface-container'}`;
+      }
+
+      const box = document.getElementById('kyb-step-content');
+      const stepsAr = [
+        { title: '1. معلومات الشركة (SubmitKYB)', desc: 'الاسم القانوني: Ferme Atlas SARL · ICE (15 رقم): 002384910000042 · RC: 19482' },
+        { title: '2. الشركاء فوق 25% (SubmitKYC)', desc: 'كريم التازي (60%) · ليلى التازي (40%) — المجموع 100% مكتمل' },
+        { title: '3. التحقق من الهوية (VerifyIdentityProof)', desc: 'مسح البطاقة الوطنية (CIN) والسيلفي لكل مسيّر — تم التحقق' },
+        { title: '4. التوقيع الإلكتروني (SignAgreement)', desc: 'المصادقة على شروط الحساب التجاري بالـ OTP (123456)' },
+        { title: '5. الحساب التجاري واجد (CreateAccount)', desc: 'merchantEnabled: true · RIB: 230 780 0041928401 · MerchantID: MRC-ATLAS-01' }
+      ];
+      const stepsFr = [
+        { title: '1. Entreprise (SubmitKYB)', desc: 'Raison sociale : Ferme Atlas SARL · ICE : 002384910000042 · RC : 19482' },
+        { title: '2. Bénéficiaires >25% (SubmitKYC)', desc: 'Karim Tazi (60%) · Leila Tazi (40%) — Total 100% validé' },
+        { title: '3. Preuve d\'identité (VerifyIdentityProof)', desc: 'Scan CIN + Selfie vérifiés pour chaque dirigeant' },
+        { title: '4. Signature électronique (SignAgreement)', desc: 'Signature du contrat pro par OTP (123456)' },
+        { title: '5. Compte Pro ouvert (CreateAccount)', desc: 'merchantEnabled: true · RIB : 230 780 0041928401 · MerchantID : MRC-ATLAS-01' }
+      ];
+
+      const cur = (isAr ? stepsAr : stepsFr)[step - 1];
+      box.innerHTML = `
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-primary">${cur.title}</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">${cur.desc}</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button type="button" id="btn-kyb-prev" ${step === 1 ? 'disabled' : ''} class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container text-light-on-surface font-label text-label-sm disabled:opacity-40">${isAr ? 'السابق' : 'Précédent'}</button>
+          <button type="button" id="btn-kyb-next" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">${step === 5 ? (isAr ? 'مكتمل ✅' : 'Terminé ✅') : (isAr ? 'الخطوة التالية' : 'Étape suivante')}</button>
+        </div>
+      `;
+
+      document.getElementById('btn-kyb-prev').onclick = () => { if (state.kybStep > 1) { state.kybStep--; renderKYB(); } };
+      document.getElementById('btn-kyb-next').onclick = () => { if (state.kybStep < 5) { state.kybStep++; renderKYB(); } };
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+      btn.onclick = () => navigate(btn.getAttribute('data-tab'));
+    });
+
+    document.getElementById('btn-lang-toggle').onclick = () => {
+      state.lang = state.lang === 'ar' ? 'fr' : 'ar';
+      applyTranslations();
+    };
+
+    document.getElementById('btn-dismiss-banner').onclick = () => hideEl(document.getElementById('launch-banner'));
+    document.getElementById('btn-home-new-job').onclick = () => openPostJobWith('electrician', 1);
+    document.getElementById('btn-jobs-new').onclick = () => openPostJobWith('electrician', 1);
+    document.getElementById('btn-post-back').onclick = () => navigate('home');
+    document.getElementById('btn-detail-back').onclick = () => navigate('jobs');
+
+    document.querySelectorAll('.job-filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.jobFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.job-filter-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container', !active);
+          b.classList.toggle('text-light-on-surface', !active);
+        });
+        renderMyJobs();
+      };
+    });
+
+    // Post job steppers & AI
+    document.getElementById('btn-days-minus').onclick = () => { if (state.postForm.days > 1) { state.postForm.days--; document.getElementById('post-days-val').textContent = state.postForm.days; updatePostSummary(); } };
+    document.getElementById('btn-days-plus').onclick = () => { state.postForm.days++; document.getElementById('post-days-val').textContent = state.postForm.days; updatePostSummary(); };
+    document.getElementById('btn-workers-minus').onclick = () => { if (state.postForm.workers > 1) { state.postForm.workers--; document.getElementById('post-workers-val').textContent = state.postForm.workers; updatePostSummary(); } };
+    document.getElementById('btn-workers-plus').onclick = () => { state.postForm.workers++; document.getElementById('post-workers-val').textContent = state.postForm.workers; updatePostSummary(); };
+    document.getElementById('btn-backup-minus').onclick = () => { if (state.postForm.backup > 0) { state.postForm.backup--; document.getElementById('post-backup-val').textContent = state.postForm.backup; updatePostSummary(); } };
+    document.getElementById('btn-backup-plus').onclick = () => { state.postForm.backup++; document.getElementById('post-backup-val').textContent = state.postForm.backup; updatePostSummary(); };
+    document.getElementById('chk-transport').onchange = (e) => { state.postForm.transport = e.target.checked; updatePostSummary(); };
+    document.getElementById('post-hours').onchange = () => updatePostSummary();
+
+    document.getElementById('btn-wage-minus').onclick = () => {
+      state.postForm.wage = Math.max(0, state.postForm.wage - 10);
+      document.getElementById('post-wage-input').value = state.postForm.wage;
+      updatePostSummary();
+    };
+    document.getElementById('btn-wage-plus').onclick = () => {
+      state.postForm.wage += 10;
+      document.getElementById('post-wage-input').value = state.postForm.wage;
+      updatePostSummary();
+    };
+    document.getElementById('post-wage-input').oninput = (e) => {
+      state.postForm.wage = parseInt(e.target.value || '0', 10);
+      updatePostSummary();
+    };
+
+    document.getElementById('btn-voice-note').onclick = () => {
+      document.getElementById('post-desc').value = state.lang === 'ar'
+        ? 'بغيت معلم كهربائي يصلح طابلو الضوء ويبدل البريزات فالصالون غدا الصباح.'
+        : 'Besoin d\'un électricien pour réparer le tableau électrique et changer les prises demain matin.';
+    };
+
+    document.getElementById('btn-ai-improve').onclick = () => {
+      const box = document.getElementById('ai-output-box');
+      showEl(box, 'flex');
+      const isAr = state.lang === 'ar';
+      const chips = isAr
+        ? ['08:00 - 17:00', 'العدة متوفرة', 'نقطة التجمع: الترام']
+        : ['08:00 - 17:00', 'Outils fournis', 'Point : Station Tram'];
+      const wrap = document.getElementById('ai-missing-chips');
+      wrap.innerHTML = '';
+      chips.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+        b.textContent = `+ ${c}`;
+        b.onclick = () => {
+          b.classList.replace('bg-light-secondary-container', 'bg-light-primary');
+          b.classList.replace('text-light-on-secondary-container', 'text-light-on-primary');
+        };
+        wrap.appendChild(b);
+      });
+      document.getElementById('ai-contract-preview').textContent = isAr
+        ? 'إصلاح لوحة الكهرباء وتبديل 4 مآخذ بالصالون · العدة متوفرة · الدفع مضمون بعد تجربة كل الغرف.'
+        : 'Réparation tableau électrique et pose 4 prises · Outils fournis · Paiement libéré après test.';
+    };
+
+    // Interactive Map Pins
+    document.getElementById('btn-pin-work').onclick = () => { state.pinMode = 'work'; };
+    document.getElementById('btn-pin-pickup').onclick = () => { state.pinMode = 'pickup'; };
+    document.getElementById('interactive-map').onclick = (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = Math.round(((e.clientX - rect.left) / rect.width) * 360);
+      const y = Math.round(((e.clientY - rect.top) / rect.height) * 180);
+      const target = state.pinMode === 'work' ? 'svg-pin-work' : 'svg-pin-pickup';
+      document.getElementById(target).setAttribute('transform', `translate(${x}, ${y})`);
+    };
+
+    // Publish Job
+    document.getElementById('btn-publish-job').onclick = () => {
+      const svc = SERVICES.find(s => s.id === state.postForm.category) || SERVICES[0];
+      const newId = `job-${state.jobs.length + 1}`;
+      const f = state.postForm;
+      const total = f.workers * f.days * f.wage + f.backup * 25;
+      state.jobs.unshift({
+        id: newId,
+        cat: svc.id,
+        titleAr: `${svc.ar} — المعاريف`,
+        titleFr: `${svc.fr} — Maarif`,
+        date: document.getElementById('post-date').value,
+        workersNeeded: f.workers,
+        workersFilled: 0,
+        days: f.days,
+        wage: f.wage,
+        total,
+        status: 'OPEN',
+        needsAction: true,
+        actionAr: 'منشورة للخدامة دابا',
+        actionFr: 'Publiée aux ouvriers',
+        applicants: [
+          { id: 'w-new-1', name: 'طارق ع.', rating: 4.8, jobs: 27, onTime: 97, tier: 'Silver', dist: '1.5 كلم', status: 'applied', fav: false }
+        ],
+        ledger: []
+      });
+      state.activeJobId = newId;
+      showFeedback(
+        state.lang === 'ar' ? 'تم نشر الخدمة بنجاح' : 'Mission publiée avec succès',
+        state.lang === 'ar' ? 'الخدمة دابا باينة للخدامة القراب ليك.' : 'Visible par les ouvriers à proximité.',
+        `JOB-${newId.toUpperCase()}`
+      );
+      navigate('jobs', 'job-detail');
+    };
+
+    // Job Detail Sub-tabs
+    document.querySelectorAll('.jtab-btn').forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.getAttribute('data-jtab');
+        state.activeJTab = target;
+        ['crew', 'escrow', 'day'].forEach(k => {
+          const el = document.getElementById(`jtab-${k}`);
+          if (k === target) showEl(el, 'flex'); else hideEl(el);
+        });
+        document.querySelectorAll('.jtab-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-light-surface-container-lowest', active);
+          b.classList.toggle('text-light-primary', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+      };
+    });
+
+    document.getElementById('btn-auto-pick').onclick = () => {
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+      if (job) {
+        job.applicants.forEach(a => a.status = 'confirmed');
+        renderJobDetail();
+      }
+    };
+
+    // Lock CIH -> Funding Sheet -> OTP -> Feedback
+    document.getElementById('btn-lock-cih').onclick = () => {
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+      document.getElementById('fund-amount-val').textContent = `${job.total.toLocaleString()} MAD`;
+      showEl(document.getElementById('modal-funding'), 'flex');
+    };
+
+    document.querySelectorAll('.fund-route-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.selectedFundRoute = btn.getAttribute('data-route');
+        state.otpContext = 'fund';
+        hideEl(document.getElementById('modal-funding'));
+        showEl(document.getElementById('modal-otp'), 'flex');
+      };
+    });
+
+    document.getElementById('btn-confirm-otp').onclick = () => {
+      const code = Array.from(document.querySelectorAll('.otp-box')).map(i => i.value).join('');
+      if (code !== '123456') {
+        document.getElementById('otp-boxes-wrap').classList.add('animate-shake');
+        showEl(document.getElementById('otp-error-msg'), 'inline');
+        setTimeout(() => document.getElementById('otp-boxes-wrap').classList.remove('animate-shake'), 500);
+        return;
+      }
+      hideEl(document.getElementById('modal-otp'));
+      hideEl(document.getElementById('otp-error-msg'));
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+
+      if (state.otpContext === 'fund') {
+        job.status = 'FUNDED';
+        job.ledger.push({
+          labelAr: 'حجز الأجور ف CIH',
+          labelFr: 'Blocage salaires CIH',
+          amount: `${job.total.toLocaleString()} MAD`,
+          ref: 'CIH-PAY-882104',
+          date: '10 Dec'
+        });
+        showFeedback(
+          state.lang === 'ar' ? 'الخلصة محجوزة ف CIH' : 'Salaires bloqués chez CIH',
+          state.lang === 'ar' ? 'الخدامة دابا كيشوفو بلي خلصتهم مضمونة.' : 'Les ouvriers voient que leur salaire est garanti.',
+          'CIH-PAY-882104'
+        );
+      } else if (state.otpContext === 'release') {
+        job.status = 'PAID';
+        job.needsAction = false;
+        job.ledger.push({
+          labelAr: 'تحويل الأجور للخدامة (100%)',
+          labelFr: 'Versement aux ouvriers (100%)',
+          amount: `${job.total.toLocaleString()} MAD`,
+          ref: 'CIH-W2W-551920',
+          date: '10 Dec'
+        });
+        showFeedback(
+          state.lang === 'ar' ? 'تخلّص الطاقم كامل بنجاح' : 'Équipe payée avec succès',
+          state.lang === 'ar' ? '100% من الأجرة وصلات لمحفظة كل خدام.' : '100 % du salaire versé sur chaque portefeuille CIH.',
+          'CIH-W2W-551920'
+        );
+      }
+      renderJobDetail();
+      renderHome();
+      renderMyJobs();
+    };
+
+    function showFeedback(title, body, ref) {
+      document.getElementById('feedback-title').textContent = title;
+      document.getElementById('feedback-body').textContent = body;
+      document.getElementById('feedback-ref').textContent = `REF: ${ref}`;
+      showEl(document.getElementById('modal-feedback'), 'flex');
+    }
+    document.getElementById('btn-feedback-done').onclick = () => hideEl(document.getElementById('modal-feedback'));
+
+    // QR, Done, Fast Forward, Pay Now, Dispute, Cancel
+    document.getElementById('btn-show-qr').onclick = () => showEl(document.getElementById('modal-qr'), 'flex');
+    document.getElementById('btn-all-done').onclick = () => {
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+      job.status = 'DONE';
+      renderJobDetail();
+    };
+    document.getElementById('btn-fast-forward').onclick = () => {
+      document.getElementById('release-timer-val').textContent = '00:00:00';
+      state.otpContext = 'release';
+      showEl(document.getElementById('modal-otp'), 'flex');
+    };
+    document.getElementById('btn-pay-now').onclick = () => {
+      state.otpContext = 'release';
+      showEl(document.getElementById('modal-otp'), 'flex');
+    };
+    document.getElementById('btn-rate-all-5').onclick = () => {
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+      if (job) { job.applicants.forEach(a => a.stars = 5); renderRatingWorkers(job); }
+    };
+
+    document.getElementById('btn-report-problem').onclick = () => {
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+      const sel = document.getElementById('dispute-worker');
+      sel.innerHTML = job.applicants.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+      showEl(document.getElementById('modal-dispute'), 'flex');
+    };
+    document.getElementById('btn-submit-dispute').onclick = () => {
+      hideEl(document.getElementById('modal-dispute'));
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+      job.status = 'DISPUTE';
+      renderJobDetail();
+      showFeedback(
+        state.lang === 'ar' ? 'تم تسجيل البلاغ' : 'Signalement enregistré',
+        state.lang === 'ar' ? 'غادي نتصلو بيك ف أقل من 24 ساعة. باقي الخدامة تخلّصو.' : 'Nous vous appelons sous 24h. Les autres ouvriers sont payés.',
+        'DSP-44102'
+      );
+    };
+
+    document.getElementById('btn-open-cancel-sheet').onclick = () => showEl(document.getElementById('modal-cancel'), 'flex');
+    document.getElementById('btn-confirm-cancel').onclick = () => {
+      hideEl(document.getElementById('modal-cancel'));
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+      job.status = 'CANCELLED';
+      job.needsAction = false;
+      renderJobDetail();
+      showFeedback(
+        state.lang === 'ar' ? 'تم إلغاء الخدمة' : 'Mission annulée',
+        state.lang === 'ar' ? 'رجع الباقي لحسابك وتخلّص تعويض الحضور أوتوماتيكياً.' : 'Le solde est remboursé et l\'indemnité versée.',
+        'CXL-20911'
+      );
+    };
+
+    // Utility Modals (CIH Inspector, Demo Switcher, Help, Payroll Export)
+    function openUtility(title, html) {
+      document.getElementById('utility-title').textContent = title;
+      document.getElementById('utility-body').innerHTML = html;
+      showEl(document.getElementById('modal-utility'), 'flex');
+    }
+
+    document.getElementById('btn-cih-chip').onclick = () => {
+      const c = state.lastCihCall;
+      openUtility('CIH API Demo Inspector', `
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs font-mono text-mono-sm" dir="ltr">
+          <span class="text-light-primary font-bold">${c.service}</span>
+          <span class="text-light-secondary">Status: ${c.status}</span>
+          <span>${c.endpoint}</span>
+          <pre class="overflow-x-auto text-light-on-surface-variant">${JSON.stringify(c.response, null, 2)}</pre>
+        </div>
+      `);
+    };
+
+    document.getElementById('btn-demo-switcher').onclick = () => {
+      const isAr = state.lang === 'ar';
+      openUtility(isAr ? 'تبديل الحساب التجريبي' : 'Changer de profil démo', `
+        <button type="button" onclick="state.persona='salma'; updatePersonaHeader(); hideEl(document.getElementById('modal-utility'));" class="p-gutter-md rounded-md border border-light-outline-variant text-start flex items-center justify-between hover:bg-light-surface-container-low">
+          <span class="font-label text-label-lg">${isAr ? 'سلمى (حساب فردي · محفظة CIH)' : 'Salma (Particulier · Wallet CIH)'}</span>
+          <span class="material-symbols-outlined text-light-primary">person</span>
+        </button>
+        <button type="button" onclick="state.persona='atlas'; updatePersonaHeader(); hideEl(document.getElementById('modal-utility'));" class="p-gutter-md rounded-md border border-light-outline-variant text-start flex items-center justify-between hover:bg-light-surface-container-low">
+          <span class="font-label text-label-lg">${isAr ? 'فيرمة أطلس (شركة · طاقم كبير)' : 'Ferme Atlas (Entreprise · Équipe 10+)'}</span>
+          <span class="material-symbols-outlined text-light-secondary">domain</span>
+        </button>
+      `);
+    };
+
+    document.getElementById('btn-help').onclick = () => {
+      const isAr = state.lang === 'ar';
+      openUtility(isAr ? 'الدعم والمساعدة' : 'Aide & Support', `
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">call</span>
+            <span class="font-label text-label-lg tabular-nums">0522-00-11-22 (${isAr ? 'مباشر' : 'Appel direct'})</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-secondary">chat</span>
+            <span class="font-label text-label-lg">WhatsApp Support (Darija / FR)</span>
+          </div>
+        </div>
+      `);
+    };
+
+    document.getElementById('btn-export-payroll').onclick = () => {
+      const isAr = state.lang === 'ar';
+      openUtility(isAr ? 'تصدير كشف الأجور (BaaS 4.6.2)' : 'Export de paie (BaaS 4.6.2)', `
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md font-mono text-mono-sm" dir="ltr">
+          <div>CreateRegulatoryReport · EXPORT_OPERATIONS</div>
+          <div class="text-light-primary mt-1">mowqf_payroll_2026_12.csv (18,650.00 MAD)</div>
+          <div class="text-light-on-surface-variant mt-1">3 jobs · 15 worker-days · CIH refs verified</div>
+        </div>
+      `);
+    };
+
+    document.querySelectorAll('.close-modal-btn').forEach(btn => {
+      btn.onclick = () => {
+        ['modal-funding', 'modal-otp', 'modal-qr', 'modal-dispute', 'modal-cancel', 'modal-utility'].forEach(id => {
+          hideEl(document.getElementById(id));
+        });
+      };
+    });
+
+    // Live 2h Countdown Ticker
+    setInterval(() => {
+      if (state.timerSeconds > 0) {
+        state.timerSeconds--;
+        const h = String(Math.floor(state.timerSeconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((state.timerSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(state.timerSeconds % 60).padStart(2, '0');
+        const el = document.getElementById('release-timer-val');
+        if (el) el.textContent = `${h}:${m}:${s}`;
+      }
+    }, 1000);
+
+    // Boot
+    applyTranslations();
+  </script>
+
+
+</body></html>
